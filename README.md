@@ -54,8 +54,3 @@ DNS : CNAME `ocnp` vers `la-famille-maghen.github.io`, en « DNS only ».
   une correction se fait à un seul endroit. Titres et descriptions sont dans `page-meta.ts`.
 - Seul `dist/pages` est publié : des fichiers statiques, sans serveur.
 - `src/routeTree.gen.ts` est produit par la construction : ne pas le modifier à la main.
-
-## Origine
-
-Première version conçue avec Lovable, puis importée depuis un dépôt temporaire (commit `27cd7b1`).
-Depuis le 23/12/2026, le site est modifié ici et ne dépend plus de Lovable.

@@ -48,8 +48,7 @@ export async function checkPages(directory = "dist/pages") {
   for (const path of pagePaths)
     if (!urls.includes(`${SITE_URL}${canonicalPath(path)}`)) fail(`Sitemap omitted ${path}`);
   if (sitemap.includes("<lastmod>")) fail("No authoritative page dates: omit lastmod");
-  if (sitemap.includes("not-found") || sitemap.includes("lovable.app"))
-    fail("Nonpublic URL in sitemap");
+  if (sitemap.includes("not-found")) fail("Nonpublic URL in sitemap");
   const notFound = await readFile(join(directory, "404.html"), "utf8");
   if (!notFound.includes("noindex, follow") || !notFound.includes("Cette page est introuvable"))
     fail("Invalid 404");
