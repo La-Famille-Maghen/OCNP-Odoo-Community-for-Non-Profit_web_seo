@@ -19,6 +19,7 @@ Avec Bun 1.4.5 (ou `npx bun@1.4.5` s'il n'est pas installé) :
 bun install --frozen-lockfile
 bun run dev
 bun run lint
+bun run typecheck
 bun run test --maxWorkers=2
 bun run build:pages    # export statique contrôlé dans dist/pages
 ```
@@ -45,13 +46,16 @@ git commit
 git push               # publie
 ```
 
-Les images sont versionnées dans `public/` : la publication ne dépend pas de lovable.app.
-
 DNS : CNAME `ocnp` vers `la-famille-maghen.github.io`, en « DNS only ».
+
+## Organisation
+
+- Les textes sont des données (`src/lib/content.ts`, `editorial-pages.ts`, `feature-catalog.ts`) :
+  une correction se fait à un seul endroit. Titres et descriptions sont dans `page-meta.ts`.
+- Seul `dist/pages` est publié : des fichiers statiques, sans serveur.
+- `src/routeTree.gen.ts` est produit par la construction : ne pas le modifier à la main.
 
 ## Origine
 
-Site créé avec Lovable, puis importé depuis un dépôt temporaire (commit `27cd7b1`). Depuis le
-23/12/2026, il est modifié ici. Ne pas le réimporter depuis Lovable : cela écraserait les
-corrections de contenu, le catalogue complété, les adresses avec `/` final, l'image de partage et
-les images allégées.
+Première version conçue avec Lovable, puis importée depuis un dépôt temporaire (commit `27cd7b1`).
+Depuis le 23/12/2026, le site est modifié ici et ne dépend plus de Lovable.

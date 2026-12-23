@@ -1,8 +1,7 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   HeadContent,
   Scripts,
@@ -15,11 +14,10 @@ import "@fontsource-variable/bricolage-grotesque";
 import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import bricolageLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { observeReveals } from "@/lib/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/components/toaster";
 
 // Les deux polices latines sont demandées dès le départ, pour limiter le décalage à l’affichage.
 const fontPreload = (href: string) => ({
@@ -53,9 +51,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-[65vh] items-center justify-center bg-background px-4 py-20">
@@ -85,7 +80,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
@@ -112,7 +107,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       fontPreload(manropeLatin),
       fontPreload(bricolageLatin),
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -136,7 +133,6 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   const router = useRouter();
 
   // Apparition au défilement, relancée à chaque changement de page. L’image d’après laisse au
@@ -171,13 +167,13 @@ function RootComponent() {
   );
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <SiteHeader />
       <main id="contenu" tabIndex={-1}>
         <Outlet />
       </main>
       <SiteFooter />
       <Toaster position="bottom-center" />
-    </QueryClientProvider>
+    </>
   );
 }

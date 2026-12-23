@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, List } from "lucide-react";
 import type { EditorialPageContent, EditorialSection } from "@/lib/content";
 import { PageHero, StatusPill } from "@/components/page-elements";
+import { canonicalPath } from "@/lib/content";
 
 function Breadcrumb({ page }: { page: EditorialPageContent }) {
   const isFeature = page.path.startsWith("/fonctionnalites/");
@@ -15,7 +16,7 @@ function Breadcrumb({ page }: { page: EditorialPageContent }) {
       {isFeature ? (
         <>
           <Link
-            to="/fonctionnalites"
+            to="/fonctionnalites/"
             className="font-semibold text-muted-foreground hover:text-primary"
           >
             Fonctionnalités
@@ -39,7 +40,7 @@ function SectionLinks({ section }: { section: EditorialSection }) {
         "path" in link ? (
           <Link
             key={link.label}
-            to={link.path}
+            to={canonicalPath(link.path)}
             className="inline-flex items-center gap-2 text-sm font-bold text-primary underline decoration-primary/25 underline-offset-4 hover:decoration-primary"
           >
             {link.label} <ArrowRight className="size-4" aria-hidden="true" />
@@ -256,7 +257,7 @@ export function EditorialPage({ page }: { page: EditorialPageContent }) {
             {page.related.map((item) => (
               <Link
                 key={item.path}
-                to={item.path}
+                to={canonicalPath(item.path)}
                 data-reveal
                 className="lift-card group rounded-2xl border border-border bg-background p-6"
               >

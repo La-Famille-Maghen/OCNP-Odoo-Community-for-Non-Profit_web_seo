@@ -10,7 +10,6 @@ import {
   HeartHandshake,
   UsersRound,
 } from "lucide-react";
-import collaboration from "@/assets/ocnp-collaboration.webp.asset.json";
 import { AssociationFlow } from "@/components/association-flow";
 import { Eyebrow, SectionHeading, StatusPill } from "@/components/page-elements";
 import { createPageHead } from "@/lib/seo";
@@ -84,10 +83,10 @@ function HomePage() {
               {`OCNP (Odoo Community for Non Profit) est un ${SECOND_NAME} : libre, auto-hébergeable et ${BASE_MENTION}.`}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row">
-              <Link to="/projet" className="button-primary">
+              <Link to="/projet/" className="button-primary">
                 Découvrir le projet <ArrowRight className="size-4" />
               </Link>
-              <Link to="/contribuer" className="button-secondary">
+              <Link to="/contribuer/" className="button-secondary">
                 Apporter mes compétences <ArrowUpRight className="size-4" />
               </Link>
             </div>
@@ -108,8 +107,8 @@ function HomePage() {
             <div className="illustration-halo" aria-hidden="true" />
             <div className="relative overflow-hidden rounded-[2rem] border border-primary/10 bg-card shadow-2xl shadow-secondary/70">
               <img
-                src={collaboration.url}
-                srcSet={`/img/ocnp-collaboration-640.webp 640w, /img/ocnp-collaboration-960.webp 960w, ${collaboration.url} 1472w`}
+                src="/img/ocnp-collaboration.webp"
+                srcSet="/img/ocnp-collaboration-640.webp 640w, /img/ocnp-collaboration-960.webp 960w, /img/ocnp-collaboration.webp 1472w"
                 sizes="(min-width: 1280px) 548px, (min-width: 1024px) 45vw, (min-width: 654px) 590px, calc(100vw - 2.5rem)"
                 alt="Illustration d’une équipe associative réunie autour de ses dons, documents et projets"
                 width={1472}
@@ -197,7 +196,7 @@ function HomePage() {
           ))}
         </div>
         <div className="mt-8 text-center">
-          <Link to="/fonctionnalites" className="button-secondary">
+          <Link to="/fonctionnalites/" className="button-secondary">
             Explorer le périmètre fonctionnel <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -212,7 +211,7 @@ function HomePage() {
               description="Cliquez sur chaque étape pour explorer le quotidien associatif que les outils doivent soutenir."
             />
             <Link
-              to="/fonctionnalites"
+              to="/fonctionnalites/"
               className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary"
             >
               Tout le catalogue OCNP 19 <ArrowRight className="size-4" />
@@ -269,7 +268,7 @@ function HomePage() {
                 une documentation vérifiable.
               </p>
               <Link
-                to="/feuille-de-route"
+                to="/feuille-de-route/"
                 className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-footer-foreground underline decoration-brand-magenta underline-offset-8"
               >
                 Voir les étapes de publication <ArrowRight className="size-4" />
@@ -308,7 +307,7 @@ function HomePage() {
               les initiatives complémentaires de La Famille Maghen.
             </p>
           </div>
-          <Link to="/autres-projets" className="button-secondary">
+          <Link to="/autres-projets/" className="button-secondary">
             Autres Projets <ArrowUpRight className="size-4" />
           </Link>
         </div>
@@ -327,7 +326,7 @@ function HomePage() {
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link to="/contribuer" className="button-primary">
+            <Link to="/contribuer/" className="button-primary">
               Voir comment contribuer <ArrowRight className="size-4" />
             </Link>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="button-secondary">

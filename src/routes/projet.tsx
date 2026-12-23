@@ -234,7 +234,7 @@ function ProjectPage() {
             </div>
           </dl>
           <Link
-            to="/association"
+            to="/association/"
             className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary"
           >
             Découvrir l’association <ArrowRight className="size-4" />
@@ -252,7 +252,7 @@ function ProjectPage() {
               Chaque fonction est présentée avec son état réel de vérification.
             </p>
           </div>
-          <Link to="/fonctionnalites" className="button-primary shrink-0">
+          <Link to="/fonctionnalites/" className="button-primary shrink-0">
             Explorer les fonctionnalités <ArrowRight className="size-4" />
           </Link>
         </div>

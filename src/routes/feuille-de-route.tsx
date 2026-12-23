@@ -60,7 +60,7 @@ function RoadmapPage() {
                 diffusion.
               </p>
             </div>
-            <Link to="/contribuer" className="button-primary mt-7">
+            <Link to="/contribuer/" className="button-primary mt-7">
               Aider à faire avancer le projet <ArrowRight className="size-4" />
             </Link>
           </aside>

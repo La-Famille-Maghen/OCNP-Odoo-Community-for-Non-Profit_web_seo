@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Menu, Pause, Play, X } from "lucide-react";
+import { canonicalPath } from "@/lib/content";
 
 const navigationGroups = [
   {
@@ -198,7 +199,7 @@ export function SiteHeader() {
                     {group.items.map((item) => (
                       <Link
                         key={item.to}
-                        to={item.to}
+                        to={canonicalPath(item.to)}
                         className="block rounded-2xl px-4 py-3 transition-colors hover:bg-secondary [&.active]:bg-secondary"
                       >
                         <span className="block text-sm font-bold text-foreground">
@@ -214,14 +215,14 @@ export function SiteHeader() {
               </div>
             ))}
             <Link
-              to="/contribuer"
+              to="/contribuer/"
               className="nav-link rounded-full px-4 py-3 text-sm font-semibold text-muted-foreground hover:bg-secondary hover:text-primary [&.active]:text-primary"
             >
               Contribuer
             </Link>
           </nav>
           <div className="hidden xl:block">
-            <Link to="/contact" className="button-primary">
+            <Link to="/contact/" className="button-primary">
               Nous écrire <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
@@ -267,7 +268,7 @@ export function SiteHeader() {
                     {group.items.map((item) => (
                       <Link
                         key={item.to}
-                        to={item.to}
+                        to={canonicalPath(item.to)}
                         className="block rounded-xl px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-primary"
                       >
                         {item.label}
@@ -276,10 +277,10 @@ export function SiteHeader() {
                   </div>
                 </details>
               ))}
-              <Link to="/contribuer" className="mobile-nav-link block">
+              <Link to="/contribuer/" className="mobile-nav-link block">
                 Contribuer au projet
               </Link>
-              <Link to="/contact" className="button-primary mt-5 w-full">
+              <Link to="/contact/" className="button-primary mt-5 w-full">
                 Nous écrire <ArrowUpRight className="size-4" />
               </Link>
             </div>

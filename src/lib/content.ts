@@ -8,7 +8,9 @@ export const BASE_MENTION = `basé sur Odoo Community ${OCNP_VERSION}`;
 export const CONTACT_EMAIL = "contact@maghen.org";
 export const SITE_URL = "https://ocnp.maghen.org";
 // GitHub Pages sert chaque page depuis un dossier et redirige l’adresse sans « / » final.
-export const canonicalPath = (path: string) => (path === "/" ? "/" : `${path.replace(/\/$/, "")}/`);
+type CanonicalPath<P extends string> = P extends "/" ? "/" : `${P}/`;
+export const canonicalPath = <P extends string>(path: P) =>
+  (path === "/" ? "/" : `${path.replace(/\/$/, "")}/`) as CanonicalPath<P>;
 export const SHARE_IMAGE = `${SITE_URL}/img/ocnp-partage.jpg`;
 export const GITHUB_URL =
   "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/";
@@ -74,125 +76,6 @@ export type EditorialPageContent = {
   sections: EditorialSection[];
   related: Array<{ path: PagePath; title: string; text: string }>;
 };
-
-export type FeatureCategory =
-  "Collecte et adhésion" | "Organisation" | "Pilotage" | "Finance et conformité";
-
-export type Feature = {
-  title: string;
-  description: string;
-  approach: string;
-  status: string;
-  category: FeatureCategory;
-  icon:
-    | "heart"
-    | "repeat"
-    | "members"
-    | "grant"
-    | "volunteer"
-    | "event"
-    | "accounting"
-    | "signature"
-    | "document";
-};
-
-export const featureCategories: Array<"Toutes" | FeatureCategory> = [
-  "Toutes",
-  "Collecte et adhésion",
-  "Organisation",
-  "Pilotage",
-  "Finance et conformité",
-];
-
-export const features: Feature[] = [
-  {
-    title: "Dons ponctuels",
-    description:
-      "Enregistrer et suivre un don, en ligne ou hors ligne, avec une confirmation claire pour le donateur et l’association.",
-    approach:
-      "Fonctions commerciales et e-commerce d’Odoo Community, avec un vocabulaire associatif explicite.",
-    status: "Paramétrage en vérification",
-    category: "Collecte et adhésion",
-    icon: "heart",
-  },
-  {
-    title: "Dons réguliers",
-    description:
-      "Suivre les engagements mensuels ou annuels, leurs échéances et l’historique des contributions.",
-    approach: "Module communautaire complémentaire si le socle Community ne couvre pas le besoin.",
-    status: "Compatibilité à vérifier",
-    category: "Collecte et adhésion",
-    icon: "repeat",
-  },
-  {
-    title: "Cotisations et adhésions",
-    description:
-      "Gérer le paiement, le renouvellement et le suivi des adhérents dans un même référentiel.",
-    approach:
-      "Module natif partnership et modules OCA membership : modèles distincts à qualifier en version 19.",
-    status: "Règles à confirmer",
-    category: "Collecte et adhésion",
-    icon: "members",
-  },
-  {
-    title: "Subventions",
-    description:
-      "Suivre une demande, un financement obtenu, les échéances et les justificatifs associés à chaque projet.",
-    approach: "Projets, tâches, documents et comptabilité analytique d’Odoo Community.",
-    status: "Cadrage en cours",
-    category: "Pilotage",
-    icon: "grant",
-  },
-  {
-    title: "Bénévolat",
-    description:
-      "Organiser les projets, missions, tâches et disponibilités librement choisies, sans transformer le bénévolat en contrôle horaire.",
-    approach:
-      "Fonctions natives de projet, tâches et calendrier, dans la limite de leur disponibilité réelle.",
-    status: "Parcours à tester",
-    category: "Organisation",
-    icon: "volunteer",
-  },
-  {
-    title: "Stages et conventions",
-    description:
-      "Suivre les jalons, les documents, les interlocuteurs et le bilan de chaque convention.",
-    approach: "Projets, tâches et pièces jointes avec un modèle de suivi documenté.",
-    status: "Modèle à confirmer",
-    category: "Organisation",
-    icon: "document",
-  },
-  {
-    title: "Événements et boutique",
-    description:
-      "Organiser les événements, les inscriptions, les ventes et la billetterie depuis l’environnement commun.",
-    approach:
-      "Modules Événements et eCommerce présents dans Community 19 ; parcours et modules OCA à tester.",
-    status: "Parcours à tester",
-    category: "Organisation",
-    icon: "event",
-  },
-  {
-    title: "Comptabilité associative",
-    description:
-      "Une comptabilité complète avec plan comptable associatif, ajoutée au périmètre OCNP 19. Les états, exports et procédures restent à valider pour chaque association.",
-    approach:
-      "Modules complémentaires, notamment issus de l’écosystème OCA, et paramétrage spécifique.",
-    status: "Ajout OCNP annoncé",
-    category: "Finance et conformité",
-    icon: "accounting",
-  },
-  {
-    title: "Signature électronique",
-    description:
-      "La signature électronique des documents fait partie des ajouts annoncés pour OCNP 19 : conventions, accords et pièces de gestion, avec une portée probatoire à qualifier.",
-    approach:
-      "Documents et Sign relèvent d’Enterprise ; alternatives OCA dms et sign_oca à qualifier.",
-    status: "Ajout OCNP annoncé",
-    category: "Finance et conformité",
-    icon: "signature",
-  },
-];
 
 export const roadmapSteps = [
   {
@@ -456,5 +339,3 @@ export const contributionProfiles = [
     detail: "Besoins réels, licences, processus et protection des données.",
   },
 ];
-
-export { editorialPages } from "./editorial-pages";

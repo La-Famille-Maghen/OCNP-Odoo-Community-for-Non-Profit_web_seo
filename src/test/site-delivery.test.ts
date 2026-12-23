@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
@@ -15,7 +14,7 @@ describe("OCNP delivery rules", () => {
     expect(CATALOG_SIZE).toBe(featureCatalog.length);
   });
   it("includes every public page and excludes the not-found page and XML endpoint", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const router = createRouter({ routeTree });
     expect(sitemapStaticPaths(router)).toEqual([...pagePaths].sort());
   });
   it("omits invented modification dates and rejects unsafe paths", () => {

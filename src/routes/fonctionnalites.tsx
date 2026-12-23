@@ -23,6 +23,7 @@ import {
   type CatalogItem,
 } from "@/lib/feature-catalog";
 import { createPageHead } from "@/lib/seo";
+import { canonicalPath } from "@/lib/content";
 
 export const Route = createFileRoute("/fonctionnalites")({
   staticData: { sitemap: true },
@@ -110,7 +111,7 @@ function CatalogCard({ item, open }: { item: CatalogItem; open: boolean }) {
         </p>
         {item.path ? (
           <Link
-            to={item.path}
+            to={canonicalPath(item.path)}
             className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-primary"
           >
             Voir le parcours associatif <ArrowRight className="size-4" />
@@ -277,7 +278,7 @@ function FeaturesPage() {
           ].map((item) => (
             <Link
               key={item.title}
-              to={item.path}
+              to={canonicalPath(item.path)}
               data-reveal
               className="feature-highlight group rounded-3xl border border-primary/20 bg-secondary/40 p-7"
             >
@@ -359,7 +360,7 @@ function FeaturesPage() {
             pas des fonctionnalités natives Community.
           </p>
           <Link
-            to="/architecture"
+            to="/architecture/"
             className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-footer-foreground"
           >
             Comprendre le socle technique <ArrowRight className="size-4" />

@@ -173,11 +173,11 @@ function OtherProjectsPage() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/association" className="button-secondary">
+            <Link to="/association/" className="button-secondary">
               La Famille Maghen
               <ArrowRight className="size-4" />
             </Link>
-            <Link to="/projet" className="button-secondary">
+            <Link to="/projet/" className="button-secondary">
               Revenir au projet OCNP
               <ArrowRight className="size-4" />
             </Link>

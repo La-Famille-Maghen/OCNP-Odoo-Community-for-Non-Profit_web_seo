@@ -6,6 +6,7 @@ import {
   GITHUB_URL,
   SECOND_NAME,
   SITE_REPOSITORY_URL,
+  canonicalPath,
 } from "@/lib/content";
 
 const footerGroups = [
@@ -88,7 +89,7 @@ export function SiteFooter() {
               <ul className="mt-5 space-y-3.5">
                 {group.links.map((link) => (
                   <li key={link.to}>
-                    <Link to={link.to} className="footer-link">
+                    <Link to={canonicalPath(link.to)} className="footer-link">
                       {link.label}
                     </Link>
                   </li>
@@ -98,10 +99,10 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="mt-12 grid gap-5 border-t border-footer-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
-          <Link to="/contribuer" className="footer-link font-semibold">
+          <Link to="/contribuer/" className="footer-link font-semibold">
             Devenir contributeur
           </Link>
-          <Link to="/contact" className="footer-link font-semibold">
+          <Link to="/contact/" className="footer-link font-semibold">
             Nous contacter
           </Link>
           <a
@@ -124,10 +125,10 @@ export function SiteFooter() {
         <div className="mt-10 flex flex-col gap-4 border-t border-footer-line pt-7 text-xs leading-6 text-footer-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 La Famille Maghen — Association loi 1901</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <Link to="/mentions-legales" className="hover:text-footer-foreground">
+            <Link to="/mentions-legales/" className="hover:text-footer-foreground">
               Mentions légales
             </Link>
-            <Link to="/confidentialite" className="hover:text-footer-foreground">
+            <Link to="/confidentialite/" className="hover:text-footer-foreground">
               Confidentialité
             </Link>
             <span>OCNP n’est ni édité ni certifié par Odoo S.A.</span>

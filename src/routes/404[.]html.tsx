@@ -32,7 +32,7 @@ function NotFoundPage() {
         <Link to="/" className="button-primary">
           Revenir à l’accueil
         </Link>
-        <Link to="/fonctionnalites" className="button-secondary">
+        <Link to="/fonctionnalites/" className="button-secondary">
           Voir les fonctionnalités
         </Link>
       </div>

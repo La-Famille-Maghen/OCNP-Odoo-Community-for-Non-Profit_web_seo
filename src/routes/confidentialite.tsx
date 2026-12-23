@@ -1,16 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { EditorialPage } from "@/components/editorial-page";
-import { editorialPages } from "@/lib/content";
+import { editorialPages } from "@/lib/editorial-pages";
+import { pageMeta } from "@/lib/page-meta";
 import { createPageHead } from "@/lib/seo";
 
-const page = editorialPages.confidentialite;
+const meta = pageMeta.confidentialite;
 
 export const Route = createFileRoute("/confidentialite")({
   staticData: { sitemap: true },
-  head: () => createPageHead(page.seoTitle, page.seoDescription, page.path),
+  head: () => createPageHead(meta.seoTitle, meta.seoDescription, meta.path),
   component: PrivacyPage,
 });
 
 function PrivacyPage() {
-  return <EditorialPage page={page} />;
+  return <EditorialPage page={editorialPages.confidentialite} />;
 }

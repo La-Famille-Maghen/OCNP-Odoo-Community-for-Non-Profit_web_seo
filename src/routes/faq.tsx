@@ -165,7 +165,7 @@ function FaqPage() {
               <button type="button" onClick={resetFilters} className="button-secondary">
                 Réinitialiser les filtres
               </button>
-              <Link to="/contact" className="button-primary">
+              <Link to="/contact/" className="button-primary">
                 Nous écrire <ArrowRight className="size-4" />
               </Link>
             </div>
@@ -182,7 +182,7 @@ function FaqPage() {
               L’équipe du projet vous répond directement par e-mail.
             </p>
           </div>
-          <Link to="/contact" className="button-primary shrink-0">
+          <Link to="/contact/" className="button-primary shrink-0">
             Contacter le projet <ArrowRight className="size-4" />
           </Link>
         </div>

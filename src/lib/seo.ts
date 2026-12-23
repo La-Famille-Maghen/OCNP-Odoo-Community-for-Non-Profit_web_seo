@@ -7,6 +7,34 @@ import {
   type PagePath,
 } from "@/lib/content";
 
+// Noms courts du fil d’Ariane ; le type impose d’en donner un à chaque page.
+const pageLabels: Record<PagePath, string> = {
+  "/": "Accueil",
+  "/projet": "Le projet",
+  "/association": "L’association",
+  "/autres-projets": "Autres projets",
+  "/fonctionnalites": "Fonctionnalités",
+  "/fonctionnalites/dons-adhesions": "Dons et adhésions",
+  "/fonctionnalites/benevolat-stages": "Bénévolat et stages",
+  "/fonctionnalites/subventions-partenariats": "Subventions et partenariats",
+  "/fonctionnalites/evenements-boutique": "Événements et boutique",
+  "/fonctionnalites/finance-documents": "Finance et documents",
+  "/architecture": "Architecture",
+  "/securite": "Sécurité",
+  "/feuille-de-route": "Feuille de route",
+  "/documentation": "Documentation",
+  "/contribuer": "Contribuer",
+  "/gouvernance": "Gouvernance",
+  "/ressources": "Ressources",
+  "/faq": "Questions fréquentes",
+  "/contact": "Contact",
+  "/mentions-legales": "Mentions légales",
+  "/confidentialite": "Confidentialité",
+};
+
+const breadcrumb = (path: PagePath): PagePath[] =>
+  path.startsWith("/fonctionnalites/") ? ["/", "/fonctionnalites", path] : ["/", path];
+
 export function createPageHead(
   title: string,
   description: string,
@@ -26,6 +54,13 @@ export function createPageHead(
               name: "La Famille Maghen",
               url: "https://maghen.fr/",
               identifier: ["W343027898", "883931222"],
+              logo: "https://maghen.fr/assets/img/logo.webp",
+              sameAs: [
+                "https://www.data-asso.fr/annuaire/association/W343027898",
+                "https://annuaire-entreprises.data.gouv.fr/etablissement/88393122200011",
+                "https://www.facebook.com/people/La-Famille-Maghen/61590771001352/",
+                "https://www.linkedin.com/company/la-famille-maghen/",
+              ],
             },
             {
               "@type": "WebSite",
@@ -61,10 +96,12 @@ export function createPageHead(
             },
             {
               "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
-                { "@type": "ListItem", position: 2, name: title, item: canonical },
-              ],
+              itemListElement: breadcrumb(path).map((step, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: pageLabels[step],
+                item: `${SITE_URL}${canonicalPath(step)}`,
+              })),
             },
           ],
         });
