@@ -1028,8 +1028,20 @@ export const editorialPages = {
           "Le site ocnp.maghen.org est publié avec GitHub Pages.",
           "Cet hébergement concerne uniquement le site de présentation. Il ne signifie pas que les futures instances OCNP des associations seront hébergées par GitHub : le modèle visé pour le logiciel est l’auto-hébergement.",
         ],
+        table: {
+          headers: ["Information", "Détail"],
+          rows: [
+            ["Hébergeur", "GitHub, Inc."],
+            ["Adresse", "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"],
+            [
+              "Téléphone",
+              "GitHub n’en publie pas et indique ne pas proposer d’assistance téléphonique",
+            ],
+            ["Contact", "support.github.com"],
+          ],
+        },
         links: [
-          { label: "Informations GitHub", url: "https://github.com/about" },
+          { label: "Contacter l’assistance GitHub", url: "https://support.github.com/" },
           { label: "Documentation GitHub Pages", url: "https://docs.github.com/pages" },
         ],
       },
@@ -1081,9 +1093,19 @@ export const editorialPages = {
       "Cette page explique ce qui se passe lorsque vous consultez le site, utilisez le formulaire de préparation d’e-mail ou contactez La Famille Maghen.",
     seoTitle: "Confidentialité — Site OCNP",
     seoDescription:
-      "La version statique OCNP prépare les messages localement et auto-héberge ses polices. Découvrez les traitements liés à GitHub Pages et aux e-mails.",
+      "Données traitées par le site OCNP et par les courriels : base légale, durée de conservation, destinataires, vos droits et réclamation auprès de la CNIL.",
     status: "Site statique sans compte utilisateur",
     sections: [
+      {
+        id: "responsable",
+        eyebrow: "Responsable du traitement",
+        title: "La Famille Maghen.",
+        paragraphs: [
+          "LA FAMILLE MAGHEN, association régie par la loi du 1er juillet 1901 (RNA W343027898), 3 B rue Brueys, 34000 Montpellier, est responsable des traitements décrits ici. Pour toute question sur vos données : contact@maghen.org.",
+          "Dernière mise à jour : 23 décembre 2026.",
+        ],
+        links: [{ label: "Identifier l’éditeur et l’hébergeur", path: "/mentions-legales" }],
+      },
       {
         id: "visite",
         eyebrow: "Consultation du site",
@@ -1093,9 +1115,10 @@ export const editorialPages = {
           "Aucun outil de mesure d’audience ni bandeau publicitaire n’est ajouté dans le code de ce site.",
           "Les polices sont servies avec le site, sans appel au service Google Fonts.",
           "Les recherches dans la FAQ et les filtres de fonctionnalités s’exécutent dans votre navigateur.",
+          "Le site ne dépose aucun cookie. Votre navigateur retient seulement la position de défilement, le temps de l’onglet.",
         ],
         paragraphs: [
-          "GitHub indique que l’adresse IP des visiteurs des sites GitHub Pages est enregistrée et conservée à des fins de sécurité, que le visiteur soit connecté à GitHub ou non. Consultez sa documentation et sa politique de confidentialité.",
+          "GitHub, qui héberge le site, indique enregistrer et conserver l’adresse IP des visiteurs à des fins de sécurité, qu’ils soient connectés à GitHub ou non. La publication d’un site sûr relève de l’intérêt légitime de l’association (article 6, paragraphe 1, point f du RGPD) ; la durée de conservation de ces journaux est fixée par GitHub.",
         ],
         links: [
           {
@@ -1113,7 +1136,8 @@ export const editorialPages = {
         eyebrow: "Préparation d’un message",
         title: "Votre messagerie fait l’envoi, pas ce site.",
         paragraphs: [
-          "Le formulaire de contact assemble un sujet et un corps de message dans votre navigateur, puis ouvre votre logiciel de messagerie au moyen d’un lien mailto. Les informations saisies ne sont pas enregistrées dans une base de données par ce site.",
+          "Le formulaire de contact assemble un sujet et un corps de message dans votre navigateur, puis ouvre votre logiciel de messagerie au moyen d’un lien mailto, ou vous permet de copier le texte. Les informations saisies ne sont pas enregistrées dans une base de données par ce site.",
+          "Le nom, l’adresse e-mail, le profil, le sujet et le message sont demandés pour préparer le texte ; l’organisation est facultative.",
           "Vous pouvez vérifier, modifier ou supprimer le message avant l’envoi. Après l’envoi, votre logiciel et votre fournisseur de messagerie traitent également les données selon leurs propres règles.",
         ],
         callout: {
@@ -1126,10 +1150,63 @@ export const editorialPages = {
         eyebrow: "E-mails reçus par l’association",
         title: "Répondre à votre demande et assurer son suivi.",
         paragraphs: [
-          "Lorsque vous écrivez à contact@maghen.org, La Famille Maghen reçoit les informations que vous choisissez d’envoyer afin de répondre, d’organiser une contribution ou de traiter un signalement.",
-          "La durée de conservation doit rester adaptée à la demande et aux obligations applicables. Vous pouvez demander une précision sur le traitement ou exercer vos droits en utilisant la même adresse, selon les conditions prévues par la réglementation.",
+          "Lorsque vous écrivez à contact@maghen.org, La Famille Maghen reçoit les informations que vous choisissez d’envoyer. Rien ne vous oblige à écrire ; sans adresse de réponse, l’association ne peut pas vous répondre.",
         ],
-        links: [{ label: "Contacter l’association au sujet de vos données", path: "/contact" }],
+        table: {
+          headers: ["Question", "Réponse"],
+          rows: [
+            [
+              "Finalités",
+              "Répondre à votre demande, organiser une contribution, traiter un signalement",
+            ],
+            [
+              "Base légale",
+              "Intérêt légitime de l’association à répondre aux personnes qui la sollicitent (article 6, paragraphe 1, point f du RGPD)",
+            ],
+            ["Durée de conservation", "3 ans à compter du dernier contact"],
+            [
+              "Destinataires",
+              "Les membres de l’association chargés de répondre, et Google, qui fournit sa messagerie. Les données ne sont ni vendues ni louées",
+            ],
+          ],
+        },
+      },
+      {
+        id: "transferts",
+        eyebrow: "Hors de l’Union européenne",
+        title: "GitHub et Google sont des sociétés américaines.",
+        paragraphs: [
+          "L’hébergement du site et la messagerie peuvent entraîner un traitement de données aux États-Unis. GitHub et Google indiquent tous deux adhérer au cadre de protection des données entre l’Union européenne et les États-Unis (Data Privacy Framework) et recourir aux clauses contractuelles types de la Commission européenne.",
+        ],
+        links: [
+          {
+            label: "Transferts de données chez GitHub",
+            url: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+          },
+          {
+            label: "Transferts de données chez Google",
+            url: "https://policies.google.com/privacy/frameworks",
+          },
+        ],
+      },
+      {
+        id: "droits",
+        eyebrow: "Vos droits",
+        title: "Accéder, corriger, effacer, vous opposer.",
+        paragraphs: [
+          "Pour exercer ces droits, écrivez à contact@maghen.org avec l’objet « Exercice de droits RGPD ». La réponse vous est donnée dans un délai d’un mois. Si elle ne vous satisfait pas, vous pouvez saisir la CNIL.",
+        ],
+        bullets: [
+          "Accéder à vos données et en obtenir une copie (article 15 du RGPD).",
+          "Faire rectifier des données inexactes (article 16).",
+          "Demander leur effacement dans les cas prévus (article 17).",
+          "Demander la limitation du traitement (article 18).",
+          "Vous opposer au traitement pour des raisons tenant à votre situation (article 21).",
+        ],
+        links: [
+          { label: "Adresser une réclamation à la CNIL", url: "https://www.cnil.fr/fr/plaintes" },
+          { label: "Contacter l’association", path: "/contact" },
+        ],
       },
       {
         id: "liens",
