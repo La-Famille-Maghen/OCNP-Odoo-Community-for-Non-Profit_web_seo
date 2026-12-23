@@ -77,7 +77,11 @@ function ContributePage() {
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {contributionProfiles.map((profile) => (
-            <article key={profile.title} className="rounded-3xl border border-border bg-card p-7">
+            <article
+              key={profile.title}
+              data-reveal
+              className="lift-card rounded-3xl border border-border bg-card p-7"
+            >
               {/* Pas de capitales : la charte d’Odoo interdit d’écrire « ODOO ». */}
               <p className="text-xs font-bold tracking-wide text-primary">{profile.skills}</p>
               <h2 className="mt-3 font-display text-2xl font-semibold">{profile.title}</h2>
@@ -102,12 +106,12 @@ function ContributePage() {
                 et des livrables vérifiables.
               </p>
               <div className="mt-8 grid grid-cols-2 gap-4">
-                <div className="rounded-2xl border border-footer-line p-5">
+                <div data-reveal="pop" className="rounded-2xl border border-footer-line p-5">
                   <UsersRound className="size-5 text-brand-magenta" />
                   <p className="mt-3 font-display text-2xl font-semibold">3 personnes</p>
                   <p className="mt-1 text-xs text-footer-muted">équipe visée</p>
                 </div>
-                <div className="rounded-2xl border border-footer-line p-5">
+                <div data-reveal="pop" className="rounded-2xl border border-footer-line p-5">
                   <Clock3 className="size-5 text-brand-magenta" />
                   <p className="mt-3 font-display text-2xl font-semibold">3–5 h / sem.</p>
                   <p className="mt-1 text-xs text-footer-muted">estimation à confirmer</p>
@@ -122,7 +126,8 @@ function ContributePage() {
               {workPackages.map((item) => (
                 <article
                   key={item.letter}
-                  className="rounded-3xl border border-footer-line bg-footer-line/20 p-6"
+                  data-reveal
+                  className="lift-card rounded-3xl border border-footer-line bg-footer-line/20 p-6"
                 >
                   <span className="font-display text-3xl font-semibold text-brand-magenta">
                     {item.letter}
@@ -152,7 +157,7 @@ function ContributePage() {
               "Proposez un plan de travail limité et acceptez les règles du dépôt.",
               "Soumettez votre contribution avec tests ou documentation, puis participez à la revue.",
             ].map((step, index) => (
-              <li key={step} className="flex gap-4">
+              <li key={step} data-reveal className="flex gap-4">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary font-display text-sm font-semibold text-primary">
                   {index + 1}
                 </span>
@@ -176,7 +181,7 @@ function ContributePage() {
           </div>
         </div>
         <div className="space-y-5">
-          <div className="rounded-3xl bg-secondary/55 p-7">
+          <div data-reveal className="rounded-3xl bg-secondary/55 p-7">
             <ShieldCheck className="size-6 text-primary" />
             <h2 className="mt-4 font-display text-xl font-semibold">
               Des environnements de test uniquement
@@ -186,7 +191,7 @@ function ContributePage() {
               Les contributions utilisent du code publiable et des données synthétiques.
             </p>
           </div>
-          <div className="rounded-3xl border border-border bg-card p-7">
+          <div data-reveal className="rounded-3xl border border-border bg-card p-7">
             <HeartHandshake className="size-6 text-primary" />
             <h2 className="mt-4 font-display text-xl font-semibold">
               Un engagement libre, sans promesse d’emploi

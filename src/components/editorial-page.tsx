@@ -67,18 +67,22 @@ function ContentSection({ section, index }: { section: EditorialSection; index: 
       aria-labelledby={`${section.id}-title`}
       className="scroll-mt-36 border-b border-border py-12 first:pt-0 last:border-0 last:pb-0 sm:py-14"
     >
-      <p className="text-xs font-bold tracking-[0.16em] text-primary uppercase">
-        {String(index + 1).padStart(2, "0")} · {section.eyebrow}
-      </p>
-      <h2
-        id={`${section.id}-title`}
-        className="mt-4 max-w-3xl font-display text-3xl leading-tight font-semibold tracking-[-0.025em] text-balance sm:text-4xl"
-      >
-        {section.title}
-      </h2>
-      {section.intro ? (
-        <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground">{section.intro}</p>
-      ) : null}
+      <div data-reveal>
+        <p className="text-xs font-bold tracking-[0.16em] text-primary uppercase">
+          {String(index + 1).padStart(2, "0")} · {section.eyebrow}
+        </p>
+        <h2
+          id={`${section.id}-title`}
+          className="mt-4 max-w-3xl font-display text-3xl leading-tight font-semibold tracking-[-0.025em] text-balance sm:text-4xl"
+        >
+          {section.title}
+        </h2>
+        {section.intro ? (
+          <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground">
+            {section.intro}
+          </p>
+        ) : null}
+      </div>
       {section.paragraphs?.length ? (
         <div className="mt-6 max-w-3xl space-y-5 text-base leading-8 text-muted-foreground">
           {section.paragraphs.map((paragraph) => (
@@ -91,7 +95,8 @@ function ContentSection({ section, index }: { section: EditorialSection; index: 
           {section.cards.map((card) => (
             <article
               key={card.title}
-              className="rounded-3xl border border-border bg-card p-6 shadow-sm shadow-secondary/30"
+              data-reveal
+              className="lift-card rounded-3xl border border-border bg-card p-6 shadow-sm shadow-secondary/30"
             >
               {card.tag ? (
                 <p className="mb-3 text-xs font-bold tracking-[0.12em] text-primary uppercase">
@@ -109,6 +114,7 @@ function ContentSection({ section, index }: { section: EditorialSection; index: 
           {section.steps.map((step, stepIndex) => (
             <li
               key={step.title}
+              data-reveal
               className="grid gap-4 rounded-2xl bg-secondary/45 p-5 sm:grid-cols-[2.5rem_1fr] sm:p-6"
             >
               <span className="flex size-9 items-center justify-center rounded-full bg-primary font-display text-sm font-semibold text-primary-foreground">
@@ -132,6 +138,7 @@ function ContentSection({ section, index }: { section: EditorialSection; index: 
           {section.bullets.map((bullet) => (
             <li
               key={bullet}
+              data-reveal
               className="flex gap-3 rounded-2xl border border-border bg-card p-4 text-sm leading-7 text-muted-foreground"
             >
               <Check className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
@@ -141,7 +148,7 @@ function ContentSection({ section, index }: { section: EditorialSection; index: 
         </ul>
       ) : null}
       {section.table ? (
-        <div className="mt-8">
+        <div data-reveal className="mt-8">
           <div className="grid gap-4 md:hidden">
             {section.table.rows.map((row) => (
               <article key={row[0]} className="rounded-2xl border border-border bg-card p-5">
@@ -189,7 +196,10 @@ function ContentSection({ section, index }: { section: EditorialSection; index: 
         </div>
       ) : null}
       {section.callout ? (
-        <aside className="mt-8 rounded-3xl border border-footer-line bg-footer p-6 text-footer-foreground sm:p-8">
+        <aside
+          data-reveal
+          className="mt-8 rounded-3xl border border-footer-line bg-footer p-6 text-footer-foreground sm:p-8"
+        >
           <h3 className="font-display text-xl font-semibold">{section.callout.title}</h3>
           <p className="mt-3 text-sm leading-7 text-footer-muted">{section.callout.text}</p>
         </aside>
@@ -247,7 +257,8 @@ export function EditorialPage({ page }: { page: EditorialPageContent }) {
               <Link
                 key={item.path}
                 to={item.path}
-                className="group rounded-2xl border border-border bg-background p-6 transition-colors hover:border-primary"
+                data-reveal
+                className="lift-card group rounded-2xl border border-border bg-background p-6"
               >
                 <h3 className="font-display text-lg font-semibold group-hover:text-primary">
                   {item.title}

@@ -92,6 +92,7 @@ function FeaturesPage() {
             <Link
               key={item.title}
               to={item.path}
+              data-reveal
               className="feature-highlight group rounded-3xl border border-primary/20 bg-secondary/40 p-7"
             >
               <item.icon className="size-9 text-primary" aria-hidden="true" />
@@ -198,6 +199,7 @@ function FeaturesPage() {
               return (
                 <article
                   key={item.title}
+                  data-reveal
                   className="catalog-card flex min-w-0 flex-col rounded-3xl border border-border bg-background p-6"
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -271,7 +273,11 @@ function FeaturesPage() {
         </p>
         <div className="mt-8 space-y-3">
           {moduleInventories.map((inventory) => (
-            <details key={inventory.label} className="rounded-2xl border border-border bg-card p-5">
+            <details
+              key={inventory.label}
+              data-reveal
+              className="rounded-2xl border border-border bg-card p-5"
+            >
               <summary className="flex items-center justify-between gap-4 font-semibold">
                 <span>{inventory.label}</span>
                 <span className="shrink-0 text-xs text-primary">
@@ -299,7 +305,10 @@ function FeaturesPage() {
             </details>
           ))}
         </div>
-        <aside className="mt-10 rounded-3xl border border-footer-line border-l-primary bg-footer p-8 text-footer-foreground">
+        <aside
+          data-reveal
+          className="mt-10 rounded-3xl border border-footer-line border-l-primary bg-footer p-8 text-footer-foreground"
+        >
           <h2 className="font-display text-2xl font-semibold">
             Une fonction présente n’est pas une conformité garantie.
           </h2>

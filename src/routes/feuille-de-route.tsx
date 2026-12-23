@@ -69,11 +69,12 @@ function RoadmapPage() {
             {roadmapSteps.map((step, index) => (
               <li
                 key={step.number}
+                data-reveal
                 className="relative grid grid-cols-[3rem_1fr] gap-4 pb-6 last:pb-0 sm:grid-cols-[4rem_1fr] sm:gap-6"
               >
                 {index < roadmapSteps.length - 1 ? (
                   <span
-                    className="absolute top-14 bottom-0 left-6 w-px bg-border sm:left-8"
+                    className="timeline-line absolute top-14 bottom-0 left-6 w-px bg-border sm:left-8"
                     aria-hidden="true"
                   />
                 ) : null}
@@ -113,7 +114,11 @@ function RoadmapPage() {
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {pilotChecks.map((item, index) => (
-              <div key={item} className="rounded-3xl border border-border bg-background p-6">
+              <div
+                key={item}
+                data-reveal
+                className="lift-card rounded-3xl border border-border bg-background p-6"
+              >
                 {index === 0 ? (
                   <ClipboardCheck className="size-6 text-primary" />
                 ) : index === 1 ? (

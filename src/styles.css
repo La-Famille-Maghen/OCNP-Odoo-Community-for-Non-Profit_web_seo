@@ -297,10 +297,17 @@
 }
 
 .gradient-text {
-  background: linear-gradient(110deg, var(--brand-magenta), var(--brand-plum));
+  background: linear-gradient(
+    100deg,
+    var(--brand-magenta),
+    var(--brand-plum),
+    var(--brand-magenta)
+  );
+  background-size: 200% 100%;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+  animation: ocnp-gradient 6s ease-in-out infinite alternate;
 }
 
 .dot-grid {
@@ -349,14 +356,15 @@ details[open] .faq-chevron {
     transform: translateY(0) rotate(-3deg);
   }
 }
-.page-intro,
-.hero-illustration,
-.flow-panel {
-  animation: ocnp-arrive 700ms ease-out both;
+.hero-illustration {
+  animation: ocnp-slide-in 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .hero-label {
   transform: rotate(-3deg);
-  animation: ocnp-label-arrive 900ms ease-out both;
+  /* `translate` pour le flottement : il ne remplace pas la rotation de `transform`. */
+  animation:
+    ocnp-label-arrive 900ms ease-out both,
+    ocnp-float 4s ease-in-out 900ms infinite alternate;
 }
 .illustration-halo {
   position: absolute;
@@ -500,10 +508,8 @@ details[open] .faq-chevron {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-intro,
   .hero-illustration,
-  .hero-label,
-  .flow-panel {
+  .hero-label {
     animation: none;
   }
   .catalog-card:hover,
@@ -704,6 +710,379 @@ details[open] .faq-chevron {
   }
   to {
     transform: translateY(-8px) rotate(-6deg);
+  }
+}
+/* ——— Mouvement ——— */
+
+/* Entrée en cascade des en-têtes : le texte reste lisible dès le premier affichage. */
+.hero-rise > *,
+.hero-rise-late {
+  animation: ocnp-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.hero-rise > :nth-child(2) {
+  animation-delay: 90ms;
+}
+.hero-rise > :nth-child(3) {
+  animation-delay: 180ms;
+}
+.hero-rise > :nth-child(4) {
+  animation-delay: 270ms;
+}
+.hero-rise > :nth-child(5),
+.hero-rise-late {
+  animation-delay: 360ms;
+}
+.eyebrow-line {
+  transform-origin: left;
+}
+.hero-rise .eyebrow-line {
+  animation: ocnp-line 600ms ease-out 400ms backwards;
+}
+
+/* Apparition au défilement, pilotée par `lib/reveal.ts`. */
+[data-reveal-state="pending"] {
+  opacity: 0;
+  transition: none;
+}
+[data-reveal-state="in"] {
+  transition: none;
+  animation: ocnp-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+}
+[data-reveal="pop"][data-reveal-state="in"] {
+  animation-name: ocnp-pop-in;
+}
+[data-reveal-state="in"] .eyebrow-line {
+  animation: ocnp-line 500ms ease-out calc(var(--reveal-delay, 0ms) + 150ms) backwards;
+}
+.timeline-line {
+  transform-origin: top;
+}
+[data-reveal-state="in"] .timeline-line {
+  animation: ocnp-grow 500ms ease-out calc(var(--reveal-delay, 0ms) + 150ms) backwards;
+}
+
+/* Survols : la carte se soulève, un trait se déploie, l’icône pivote. */
+.lift-card,
+.catalog-card,
+.feature-highlight {
+  position: relative;
+  overflow: hidden;
+}
+.lift-card::before,
+.catalog-card::before,
+.feature-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-magenta), var(--brand-plum));
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 400ms ease;
+}
+.lift-card:hover::before,
+.lift-card:focus-visible::before,
+.catalog-card:hover::before,
+.catalog-card:focus-within::before,
+.feature-highlight:hover::before,
+.feature-highlight:focus-visible::before {
+  scale: 1;
+}
+.lift-card {
+  transition:
+    translate 300ms ease,
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+.lift-card:hover {
+  translate: 0 -6px;
+  border-color: var(--primary);
+  box-shadow: 0 22px 44px -26px var(--brand-plum);
+}
+.lift-icon {
+  transition:
+    rotate 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lift-card:hover .lift-icon {
+  rotate: -8deg;
+  scale: 1.15;
+}
+a svg.lucide-arrow-right,
+a svg.lucide-arrow-up-right {
+  transition: translate 220ms ease;
+}
+a:hover svg.lucide-arrow-right {
+  translate: 5px 0;
+}
+a:hover svg.lucide-arrow-up-right {
+  translate: 3px -3px;
+}
+.hero-illustration img {
+  transition: scale 900ms ease;
+}
+.hero-illustration:hover img {
+  scale: 1.05;
+}
+
+/* Décors. */
+.dot-grid {
+  animation: ocnp-grid 8s linear infinite;
+}
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta-band::before {
+  content: "";
+  position: absolute;
+  inset: -50% -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 30% 50%,
+      color-mix(in oklab, var(--brand-magenta) 16%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 72% 50%,
+      color-mix(in oklab, var(--brand-plum) 14%, transparent),
+      transparent 55%
+    );
+  animation: ocnp-halo 11s ease-in-out infinite alternate;
+}
+.art-object,
+.art-bubble,
+.art-photo-lines,
+.art-welcome-lines {
+  animation: ocnp-float 5s ease-in-out infinite alternate;
+}
+.art-bubble {
+  animation-duration: 3s;
+}
+.art-photo-lines,
+.art-welcome-lines {
+  animation-delay: -2.5s;
+}
+
+/* Barre de lecture : réservée aux navigateurs qui lient une animation au défilement. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--brand-magenta), var(--brand-plum));
+  scale: 0 1;
+  transform-origin: left;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: ocnp-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* En-tête, menus et volets. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  bottom: 0.4rem;
+  left: 1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand-magenta), var(--brand-plum));
+  scale: 0 1;
+  transition: scale 250ms ease;
+}
+.nav-link:hover::after,
+.nav-link[aria-expanded="true"]::after,
+.nav-link.active::after {
+  scale: 1;
+}
+[data-menu-group] > div {
+  animation: ocnp-menu 220ms ease-out backwards;
+}
+[data-menu-group] > div > a {
+  animation: ocnp-menu-item 320ms ease-out backwards;
+}
+[data-menu-group] > div > a:nth-child(2) {
+  animation-delay: 40ms;
+}
+[data-menu-group] > div > a:nth-child(3) {
+  animation-delay: 80ms;
+}
+[data-menu-group] > div > a:nth-child(4) {
+  animation-delay: 120ms;
+}
+[data-menu-group] > div > a:nth-child(5) {
+  animation-delay: 160ms;
+}
+[data-menu-group] > div > a:nth-child(6) {
+  animation-delay: 200ms;
+}
+details[open] > :not(summary) {
+  animation: ocnp-unfold 320ms ease-out;
+}
+.site-footer::before {
+  animation: ocnp-luster 9s ease-in-out infinite alternate;
+}
+.site-footer a {
+  transition:
+    color 160ms ease,
+    translate 200ms ease;
+}
+.site-footer a:hover {
+  translate: 4px 0;
+}
+
+/* Parcours associatif : la jauge de l’étape active fait avancer le parcours. */
+.flow-progress {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.45rem;
+  left: 0.75rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--primary-foreground);
+  scale: 0 1;
+  transform-origin: left;
+  animation: ocnp-progress 5s linear;
+  animation-play-state: paused;
+}
+.flow-panel[data-playing="true"] .flow-progress {
+  animation-play-state: running;
+}
+.flow-panel:hover .flow-progress,
+.flow-panel:focus-within .flow-progress {
+  animation-play-state: paused;
+}
+.flow-step[aria-pressed="true"] > svg:first-child {
+  animation: ocnp-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.flow-arrow {
+  animation: ocnp-nudge 1.6s ease-in-out infinite;
+}
+.flow-detail {
+  animation: ocnp-detail 450ms ease-out;
+}
+
+@keyframes ocnp-rise {
+  from {
+    opacity: 0.2;
+    translate: 0 28px;
+  }
+}
+@keyframes ocnp-reveal {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+    scale: 0.97;
+  }
+}
+@keyframes ocnp-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes ocnp-line {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes ocnp-grow {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes ocnp-slide-in {
+  from {
+    opacity: 0.4;
+    translate: 48px 0;
+    scale: 0.95;
+  }
+}
+@keyframes ocnp-float {
+  to {
+    translate: 0 -12px;
+  }
+}
+@keyframes ocnp-gradient {
+  to {
+    background-position: 100% 0;
+  }
+}
+@keyframes ocnp-grid {
+  to {
+    translate: -20px 20px;
+  }
+}
+@keyframes ocnp-progress {
+  to {
+    scale: 1;
+  }
+}
+@keyframes ocnp-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+@keyframes ocnp-menu-item {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+  }
+}
+@keyframes ocnp-unfold {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes ocnp-pop {
+  from {
+    scale: 0.6;
+    rotate: -12deg;
+  }
+}
+@keyframes ocnp-nudge {
+  50% {
+    translate: 4px 0;
+  }
+}
+@keyframes ocnp-detail {
+  from {
+    opacity: 0;
+    translate: 18px 0;
+  }
+}
+
+.motion-paused [data-reveal-state="pending"] {
+  opacity: 1;
+}
+@media print {
+  [data-reveal-state="pending"] {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift-card:hover,
+  .lift-card:hover .lift-icon,
+  .site-footer a:hover,
+  .hero-illustration:hover img,
+  a:hover svg.lucide-arrow-right,
+  a:hover svg.lucide-arrow-up-right {
+    translate: none;
+    rotate: none;
+    scale: none;
   }
 }
 .motion-paused *,

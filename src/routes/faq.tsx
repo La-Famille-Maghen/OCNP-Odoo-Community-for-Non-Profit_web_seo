@@ -129,6 +129,7 @@ function FaqPage() {
             {filtered.map((item) => (
               <details
                 key={item.question}
+                data-reveal
                 className="group rounded-2xl border border-border bg-card px-5 open:border-primary/30 open:shadow-md open:shadow-secondary/40 sm:px-7"
               >
                 <summary className="flex items-center justify-between gap-5 py-5 sm:py-6">

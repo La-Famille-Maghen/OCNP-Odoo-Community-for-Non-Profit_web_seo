@@ -135,6 +135,7 @@ export function SiteHeader() {
       <a href="#contenu" className="skip-link">
         Aller au contenu principal
       </a>
+      <span className="scroll-progress" aria-hidden="true" />
       <aside
         aria-label="Prochaine sortie"
         className="release-banner mx-4 mt-3 rounded-2xl border border-primary/15 bg-background px-5 py-2.5 text-center text-xs font-medium text-primary sm:mx-auto sm:w-fit sm:rounded-full sm:text-sm"
@@ -177,7 +178,7 @@ export function SiteHeader() {
                   aria-expanded={openMenu === group.id}
                   aria-controls={`menu-${group.id}`}
                   onClick={() => setOpenMenu((current) => (current === group.id ? null : group.id))}
-                  className="inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+                  className="nav-link inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
                 >
                   {group.label}
                   <ChevronDown
@@ -210,7 +211,7 @@ export function SiteHeader() {
             ))}
             <Link
               to="/contribuer"
-              className="rounded-full px-4 py-3 text-sm font-semibold text-muted-foreground hover:bg-secondary hover:text-primary [&.active]:text-primary"
+              className="nav-link rounded-full px-4 py-3 text-sm font-semibold text-muted-foreground hover:bg-secondary hover:text-primary [&.active]:text-primary"
             >
               Contribuer
             </Link>

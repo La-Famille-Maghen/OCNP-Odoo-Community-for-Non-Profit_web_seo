@@ -69,11 +69,11 @@ function HomePage() {
         <div className="hero-orb hero-orb-one" aria-hidden="true" />
         <div className="hero-orb hero-orb-two" aria-hidden="true" />
         <div
-          className="dot-grid absolute inset-y-0 right-0 hidden w-1/2 opacity-45 lg:block"
+          className="dot-grid absolute -inset-y-5 -right-5 hidden w-1/2 opacity-45 lg:block"
           aria-hidden="true"
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.03fr_0.97fr] lg:px-12 lg:py-24">
-          <div>
+          <div className="hero-rise">
             <StatusPill />
             <h1 className="mt-7 font-display text-[2.8rem] leading-[1.02] font-semibold tracking-[-0.05em] text-balance sm:text-6xl lg:text-[4.35rem]">
               La gestion associative,{" "}
@@ -147,6 +147,7 @@ function HomePage() {
           ].map((stat, index) => (
             <div
               key={stat.value}
+              data-reveal="pop"
               className={`px-6 py-8 text-center sm:py-10 ${index > 0 ? "border-t border-border sm:border-t-0 sm:border-l" : ""}`}
             >
               <p className="font-display text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
@@ -174,10 +175,11 @@ function HomePage() {
           {challenges.map((item, index) => (
             <article
               key={item.title}
-              className="group rounded-3xl border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl hover:shadow-secondary/60"
+              data-reveal
+              className="lift-card rounded-3xl border border-border bg-card p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-secondary text-primary">
+                <span className="lift-icon inline-flex size-12 items-center justify-center rounded-2xl bg-secondary text-primary">
                   <item.icon className="size-6" />
                 </span>
                 <span className="font-display text-sm font-semibold text-muted-foreground">
@@ -225,15 +227,18 @@ function HomePage() {
               title="Un outil libre. Une organisation plus lisible."
               description="La valeur recherchée n’est pas seulement technique : elle est humaine et organisationnelle."
             />
-            <blockquote className="mt-8 border-l-2 border-primary pl-5 font-display text-xl leading-8 font-medium text-primary">
+            <blockquote
+              data-reveal
+              className="mt-8 border-l-2 border-primary pl-5 font-display text-xl leading-8 font-medium text-primary"
+            >
               « Les associations doivent pouvoir choisir leur infrastructure, comprendre leurs
               outils et conserver la maîtrise de leurs données. »
             </blockquote>
           </div>
           <div className="grid gap-5 sm:grid-cols-3 lg:pt-14">
             {principles.map((item) => (
-              <div key={item.title} className="rounded-3xl bg-background p-6">
-                <item.icon className="size-6 text-primary" />
+              <div key={item.title} data-reveal className="lift-card rounded-3xl bg-background p-6">
+                <item.icon className="lift-icon size-6 text-primary" />
                 <h3 className="mt-5 font-display text-xl leading-7 font-semibold">{item.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.text}</p>
               </div>
@@ -243,7 +248,10 @@ function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-        <div className="overflow-hidden rounded-[2rem] border border-footer-line bg-footer text-footer-foreground">
+        <div
+          data-reveal
+          className="overflow-hidden rounded-[2rem] border border-footer-line bg-footer text-footer-foreground"
+        >
           <div className="grid lg:grid-cols-[1fr_0.9fr]">
             <div className="p-8 sm:p-12 lg:p-14">
               <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">
@@ -273,6 +281,7 @@ function HomePage() {
               ].map((text) => (
                 <div
                   key={text}
+                  data-reveal
                   className="flex gap-3 border-b border-footer-line py-4 last:border-0"
                 >
                   <Check className="mt-0.5 size-5 shrink-0 text-brand-magenta" />
@@ -285,7 +294,10 @@ function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12">
-        <div className="grid gap-6 rounded-[2rem] border border-border bg-card p-8 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
+        <div
+          data-reveal
+          className="grid gap-6 rounded-[2rem] border border-border bg-card p-8 sm:p-10 md:grid-cols-[1fr_auto] md:items-center"
+        >
           <div>
             <Eyebrow>Un écosystème solidaire</Eyebrow>
             <h2 className="font-display text-3xl font-semibold">OCNP n’avance pas seul.</h2>
@@ -300,9 +312,9 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-secondary/55">
+      <section className="cta-band border-t border-border bg-secondary/55">
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-8 px-5 py-14 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
-          <div className="max-w-2xl">
+          <div data-reveal className="max-w-2xl">
             <Eyebrow>Un projet collectif</Eyebrow>
             <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Votre expérience peut faire avancer OCNP.

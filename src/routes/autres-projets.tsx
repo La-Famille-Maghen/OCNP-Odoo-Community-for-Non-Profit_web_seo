@@ -78,6 +78,7 @@ function OtherProjectsPage() {
         {projects.map((project, index) => (
           <article
             key={project.title}
+            data-reveal
             className="project-showcase grid overflow-hidden rounded-[2rem] border border-border bg-card lg:grid-cols-[0.85fr_1.15fr]"
           >
             <ProjectIllustration kind={project.kind} />
@@ -125,7 +126,11 @@ function OtherProjectsPage() {
               text: "Un programme visant à lever des verrous financiers, juridiques et techniques pour l’entrepreneuriat numérique en Afrique.",
             },
           ].map((item) => (
-            <article key={item.title} className="rounded-3xl border border-border bg-card p-7">
+            <article
+              key={item.title}
+              data-reveal
+              className="lift-card rounded-3xl border border-border bg-card p-7"
+            >
               <p className="text-xs font-bold tracking-[0.12em] text-primary uppercase">
                 {item.tag}
               </p>
@@ -160,8 +165,8 @@ function OtherProjectsPage() {
                 text: "Tester l’utilité, comprendre les limites et préparer une continuité durable.",
               },
             ].map((item) => (
-              <div key={item.title} className="rounded-3xl bg-card p-7">
-                <item.icon className="size-7 text-primary" />
+              <div key={item.title} data-reveal className="lift-card rounded-3xl bg-card p-7">
+                <item.icon className="lift-icon size-7 text-primary" />
                 <h3 className="mt-5 font-display text-xl font-semibold">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
               </div>

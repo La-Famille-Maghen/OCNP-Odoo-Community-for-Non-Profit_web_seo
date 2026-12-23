@@ -85,7 +85,7 @@ function ProjectPage() {
           eyebrow="La genèse"
           title="Partir du terrain, pas d’une promesse logicielle."
         />
-        <div className="space-y-6 text-base leading-8 text-muted-foreground">
+        <div data-reveal className="space-y-6 text-base leading-8 text-muted-foreground">
           <p>
             La Famille Maghen devait articuler les candidatures de bénévoles, les missions, les
             projets, les partenariats et les activités administratives et financières. Comme
@@ -108,8 +108,8 @@ function ProjectPage() {
 
       <section className="bg-card py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 md:grid-cols-2 lg:px-12">
-          <article className="rounded-3xl bg-secondary/60 p-8 sm:p-10">
-            <Compass className="size-7 text-primary" />
+          <article data-reveal className="lift-card rounded-3xl bg-secondary/60 p-8 sm:p-10">
+            <Compass className="lift-icon size-7 text-primary" />
             <h2 className="mt-6 font-display text-3xl font-semibold tracking-tight">
               Notre vision
             </h2>
@@ -119,8 +119,8 @@ function ProjectPage() {
               maîtrisable et collaboratif.
             </p>
           </article>
-          <article className="rounded-3xl border border-border p-8 sm:p-10">
-            <HeartHandshake className="size-7 text-primary" />
+          <article data-reveal className="lift-card rounded-3xl border border-border p-8 sm:p-10">
+            <HeartHandshake className="lift-icon size-7 text-primary" />
             <h2 className="mt-6 font-display text-3xl font-semibold tracking-tight">
               Notre mission
             </h2>
@@ -140,8 +140,12 @@ function ProjectPage() {
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {audiences.map((item) => (
-            <article key={item.title} className="rounded-3xl border border-border bg-card p-6">
-              <item.icon className="size-6 text-primary" />
+            <article
+              key={item.title}
+              data-reveal
+              className="lift-card rounded-3xl border border-border bg-card p-6"
+            >
+              <item.icon className="lift-icon size-6 text-primary" />
               <h3 className="mt-5 font-display text-xl font-semibold">{item.title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
             </article>
@@ -163,7 +167,10 @@ function ProjectPage() {
               les dépendances et les incompatibilités.
             </p>
           </div>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-footer-line bg-footer-line md:grid-cols-2 lg:grid-cols-4">
+          <div
+            data-reveal
+            className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-footer-line bg-footer-line md:grid-cols-2 lg:grid-cols-4"
+          >
             {choices.map((item) => (
               <article key={item.number} className="bg-footer p-7">
                 <span className="gradient-text font-display text-4xl font-semibold">
@@ -207,7 +214,7 @@ function ProjectPage() {
             </p>
           </div>
         </div>
-        <div className="rounded-3xl bg-secondary/55 p-8 sm:p-10">
+        <div data-reveal className="rounded-3xl bg-secondary/55 p-8 sm:p-10">
           <ShieldCheck className="size-7 text-primary" />
           <h2 className="mt-5 font-display text-2xl font-semibold">
             La Famille Maghen, porteuse du projet

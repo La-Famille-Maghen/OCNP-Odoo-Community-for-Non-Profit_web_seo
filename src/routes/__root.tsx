@@ -16,6 +16,7 @@ import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-
 import bricolageLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { observeReveals } from "@/lib/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -137,6 +138,26 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+
+  // Apparition au défilement, relancée à chaque changement de page. L’image d’après laisse au
+  // routeur le temps de rétablir la position au retour arrière.
+  useEffect(() => {
+    let stop = observeReveals();
+    let frame = 0;
+    const unsubscribe = router.subscribe("onRendered", ({ fromLocation, pathChanged }) => {
+      if (!fromLocation || !pathChanged) return;
+      stop();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        stop = observeReveals();
+      });
+    });
+    return () => {
+      unsubscribe();
+      cancelAnimationFrame(frame);
+      stop();
+    };
+  }, [router]);
 
   // Le routeur gère le défilement (haut de page, ancres, retour). Seul le focus est déplacé ici,
   // après un changement de page sans ancre.
