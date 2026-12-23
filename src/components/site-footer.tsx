@@ -1,6 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Github, Mail } from "lucide-react";
-import { CONTACT_EMAIL, GITHUB_URL, SITE_REPOSITORY_URL } from "@/lib/content";
+import {
+  BASE_MENTION,
+  CONTACT_EMAIL,
+  GITHUB_URL,
+  SECOND_NAME,
+  SITE_REPOSITORY_URL,
+} from "@/lib/content";
 
 const footerGroups = [
   {
@@ -54,12 +60,15 @@ export function SiteFooter() {
                 <span className="block font-display text-2xl font-semibold tracking-tight">
                   OCNP
                 </span>
-                <span className="text-xs text-footer-muted">Odoo Community For Non Profit</span>
+                <span className="block text-xs text-footer-muted">
+                  Odoo Community For Non Profit
+                </span>
+                <span className="block text-xs text-footer-muted">{SECOND_NAME}</span>
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-7 text-footer-muted">
-              Un environnement de gestion intégré, libre et auto-hébergeable, pensé pour les
-              réalités des associations.
+              Un environnement de gestion intégré, libre et auto-hébergeable, {BASE_MENTION} et
+              pensé pour les réalités des associations.
             </p>
             <p className="mt-5 text-xs leading-6 text-footer-muted">
               Un projet de La Famille Maghen

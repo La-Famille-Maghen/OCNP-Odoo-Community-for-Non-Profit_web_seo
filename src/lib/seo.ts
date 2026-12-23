@@ -1,4 +1,11 @@
-import { canonicalPath, GITHUB_URL, SHARE_IMAGE, SITE_URL, type PagePath } from "@/lib/content";
+import {
+  canonicalPath,
+  GITHUB_URL,
+  SECOND_NAME,
+  SHARE_IMAGE,
+  SITE_URL,
+  type PagePath,
+} from "@/lib/content";
 
 export function createPageHead(
   title: string,
@@ -25,12 +32,14 @@ export function createPageHead(
               "@id": `${SITE_URL}/#site`,
               url: `${SITE_URL}/`,
               name: "OCNP — Odoo Community For Non Profit",
+              alternateName: SECOND_NAME,
               inLanguage: "fr-FR",
               publisher: { "@id": `${SITE_URL}/#association` },
             },
             {
               "@type": "SoftwareApplication",
               name: "OCNP — Odoo Community For Non Profit",
+              alternateName: SECOND_NAME,
               applicationCategory: "BusinessApplication",
               softwareVersion: "19",
               description,

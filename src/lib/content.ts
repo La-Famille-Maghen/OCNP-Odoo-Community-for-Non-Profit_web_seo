@@ -1,5 +1,7 @@
 export const OCNP_VERSION = "19";
 export const RELEASE_TARGET = "Premier trimestre 2027";
+export const SECOND_NAME = "Outil Collaboratif Numérique Partagé";
+export const BASE_MENTION = `basé sur Odoo Community ${OCNP_VERSION}`;
 
 export const CONTACT_EMAIL = "contact@maghen.org";
 export const SITE_URL = "https://ocnp.maghen.org";
@@ -261,6 +263,12 @@ export const faqItems: FaqItem[] = [
     answer:
       "L’objectif est de publier le code et la documentation de base sous une licence libre, sans redevance de licence OCNP en auto-hébergement. L’hébergement, l’administration, la maintenance et les éventuels services professionnels restent à la charge de l’association.",
     category: "Disponibilité",
+  },
+  {
+    question: "Que signifie OCNP ?",
+    answer:
+      "OCNP (Odoo Community for Non Profit) est un Outil Collaboratif Numérique Partagé : un projet de La Famille Maghen, basé sur Odoo Community 19, pour réunir les outils de gestion d’une association. Il n’est ni édité ni certifié par Odoo S.A.",
+    category: "Technique",
   },
   {
     question: "Quelle est la différence entre OCNP et Odoo ?",

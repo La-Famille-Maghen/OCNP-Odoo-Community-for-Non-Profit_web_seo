@@ -1,6 +1,6 @@
 # Site public OCNP — https://ocnp.maghen.org
 
-Site français de présentation d'OCNP : 21 pages prérendues (TanStack Start, React), sans
+Site français de présentation d'OCNP (Outil Collaboratif Numérique Partagé, basé sur Odoo Community 19) : 21 pages prérendues (TanStack Start, React), sans
 serveur applicatif, compte ni stockage de formulaire.
 
 Ce dépôt est le sous-module `web_seo/` du dépôt principal

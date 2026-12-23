@@ -78,9 +78,8 @@ function ContributePage() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {contributionProfiles.map((profile) => (
             <article key={profile.title} className="rounded-3xl border border-border bg-card p-7">
-              <p className="text-xs font-bold tracking-[0.12em] text-primary uppercase">
-                {profile.skills}
-              </p>
+              {/* Pas de capitales : la charte d’Odoo interdit d’écrire « ODOO ». */}
+              <p className="text-xs font-bold tracking-wide text-primary">{profile.skills}</p>
               <h2 className="mt-3 font-display text-2xl font-semibold">{profile.title}</h2>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{profile.detail}</p>
             </article>
@@ -149,7 +148,7 @@ function ContributePage() {
           <ol className="mt-8 space-y-5">
             {[
               "Présentez vos compétences, votre expérience et vos disponibilités.",
-              "Examinez une mission ou une issue adaptée avant de vous engager.",
+              "Examinez une mission ou un ticket adapté avant de vous engager.",
               "Proposez un plan de travail limité et acceptez les règles du dépôt.",
               "Soumettez votre contribution avec tests ou documentation, puis participez à la revue.",
             ].map((step, index) => (
@@ -165,8 +164,14 @@ function ContributePage() {
             <Link to="/contact" className="button-primary">
               Proposer mon aide <ArrowRight className="size-4" />
             </Link>
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="button-secondary">
-              <Github className="size-4" /> Voir le dépôt <ArrowUpRight className="size-4" />
+            <a
+              href={`${GITHUB_URL}issues`}
+              target="_blank"
+              rel="noreferrer"
+              className="button-secondary"
+            >
+              <Github className="size-4" /> Voir les tickets ouverts{" "}
+              <ArrowUpRight className="size-4" />
             </a>
           </div>
         </div>

@@ -14,14 +14,14 @@ import collaboration from "@/assets/ocnp-collaboration.webp.asset.json";
 import { AssociationFlow } from "@/components/association-flow";
 import { Eyebrow, SectionHeading, StatusPill } from "@/components/page-elements";
 import { createPageHead } from "@/lib/seo";
-import { GITHUB_URL } from "@/lib/content";
+import { BASE_MENTION, GITHUB_URL, SECOND_NAME } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () =>
     createPageHead(
       "OCNP — La gestion associative, libre et intégrée",
-      "Découvrez OCNP, le projet open source porté par La Famille Maghen pour réunir dons, adhésions, bénévolat et pilotage associatif avec Odoo Community 19.",
+      "OCNP (Odoo Community for Non Profit) est un Outil Collaboratif Numérique Partagé, basé sur Odoo Community 19, pour la gestion des associations.",
     ),
   component: HomePage,
 });
@@ -80,8 +80,8 @@ function HomePage() {
               <span className="gradient-text">réunie autour de l’essentiel.</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
-              OCNP rapproche vos outils de gestion dans un environnement intégré, libre et
-              auto-hébergeable, construit sur Odoo Community 19.
+              {/* Un seul nœud de texte : découpée, la phrase bouge à l’arrivée des polices. */}
+              {`OCNP (Odoo Community for Non Profit) est un ${SECOND_NAME} : libre, auto-hébergeable et ${BASE_MENTION}.`}
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link to="/projet" className="button-primary">
