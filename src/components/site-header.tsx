@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronDown, Menu, Pause, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Pause, Play, X } from "lucide-react";
 
 const navigationGroups = [
   {
@@ -140,7 +140,11 @@ export function SiteHeader() {
         aria-label="Prochaine sortie"
         className="release-banner mx-4 mt-3 rounded-2xl border border-primary/15 bg-background px-5 py-2.5 text-center text-xs font-medium text-primary sm:mx-auto sm:w-fit sm:rounded-full sm:text-sm"
       >
-        OCNP 19 · Première sortie prévue au premier trimestre 2027 · Tests internes en cours
+        {/* Une ligne à toutes les largeurs. */}
+        <span className="md:hidden">OCNP 19 · Sortie prévue au T1 2027</span>
+        <span className="hidden md:inline">
+          OCNP 19 · Première sortie prévue au premier trimestre 2027 · Tests internes en cours
+        </span>
       </aside>
       <header
         ref={headerRef}
@@ -229,7 +233,7 @@ export function SiteHeader() {
             onClick={() => setMotionPaused((value) => !value)}
             className="motion-control inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-card text-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
-            {motionPaused ? <Pause className="size-4" /> : <Sparkles className="size-4" />}
+            {motionPaused ? <Play className="size-4" /> : <Pause className="size-4" />}
           </button>
           <button
             ref={menuButtonRef}

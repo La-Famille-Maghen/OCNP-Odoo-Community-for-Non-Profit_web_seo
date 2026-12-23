@@ -2,14 +2,17 @@ import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
-import { pagePaths, OCNP_VERSION, RELEASE_TARGET } from "@/lib/content";
-import { filterCatalog } from "@/lib/feature-catalog";
+import { pagePaths, CATALOG_SIZE, OCNP_VERSION, RELEASE_TARGET } from "@/lib/content";
+import { featureCatalog, filterCatalog } from "@/lib/feature-catalog";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("OCNP delivery rules", () => {
   it("keeps OCNP aligned with Odoo 19 and the first release planned for Q1 2027", () => {
     expect(OCNP_VERSION).toBe("19");
     expect(RELEASE_TARGET).toBe("Premier trimestre 2027");
+  });
+  it("announces the real number of catalog families", () => {
+    expect(CATALOG_SIZE).toBe(featureCatalog.length);
   });
   it("includes every public page and excludes the not-found page and XML endpoint", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });

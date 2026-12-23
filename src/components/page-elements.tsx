@@ -41,25 +41,36 @@ export function PageHero({
   description,
   aside,
   breadcrumb,
+  compact = false,
 }: {
   eyebrow: string;
   title: string;
   description: string;
   aside?: ReactNode;
   breadcrumb?: ReactNode;
+  /** En-tête bas, pour les pages où l’outil doit être visible tout de suite. */
+  compact?: boolean;
 }) {
   return (
     <section className="relative overflow-hidden border-b border-border/80">
       <div className="hero-orb hero-orb-one" aria-hidden="true" />
       <div className="hero-orb hero-orb-two" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_0.42fr] lg:items-end lg:px-12 lg:py-24">
+      <div
+        className={`relative mx-auto grid max-w-7xl px-5 sm:px-8 lg:grid-cols-[1fr_0.42fr] lg:items-end lg:px-12 ${compact ? "gap-6 py-8 sm:py-10" : "gap-12 py-16 sm:py-20 lg:py-24"}`}
+      >
         <div className="hero-rise max-w-4xl">
           {breadcrumb}
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="font-display text-4xl leading-[1.04] font-semibold tracking-[-0.045em] text-balance sm:text-5xl lg:text-6xl">
+          <h1
+            className={`font-display leading-[1.04] font-semibold tracking-[-0.045em] text-balance ${compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl lg:text-6xl"}`}
+          >
             {title}
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">{description}</p>
+          <p
+            className={`max-w-2xl text-muted-foreground ${compact ? "mt-4 text-base leading-7" : "mt-7 text-lg leading-8"}`}
+          >
+            {description}
+          </p>
         </div>
         {aside ? <div className="hero-rise-late lg:pb-1">{aside}</div> : null}
       </div>

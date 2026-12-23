@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Blocks,
   Check,
+  ChevronDown,
   FileSignature,
   HandHeart,
   Landmark,
@@ -13,13 +14,13 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { z } from "zod";
-import { PageHero, SectionHeading, StatusPill } from "@/components/page-elements";
+import { PageHero, SectionHeading } from "@/components/page-elements";
 import {
   catalogDomains,
   catalogOrigins,
-  featureCatalog,
   filterCatalog,
   moduleInventories,
+  type CatalogItem,
 } from "@/lib/feature-catalog";
 import { createPageHead } from "@/lib/seo";
 
@@ -45,6 +46,81 @@ const domainIcons: Record<string, LucideIcon> = {
   Logistique: Package,
 };
 
+const catalogGroups = catalogDomains.filter((value) => value !== "Tous");
+
+function FilterChip({
+  label,
+  count,
+  pressed,
+  onClick,
+}: {
+  label: string;
+  count?: number;
+  pressed: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={onClick}
+      className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${pressed ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-muted-foreground hover:border-primary hover:text-primary"}`}
+    >
+      {label}
+      {count === undefined ? null : ` · ${count}`}
+    </button>
+  );
+}
+
+// Repliée : le titre et l’origine. Le détail reste dans la page, donc lisible par les moteurs.
+function CatalogCard({ item, open }: { item: CatalogItem; open: boolean }) {
+  const Icon = domainIcons[item.domain] ?? Blocks;
+  return (
+    <details
+      data-reveal
+      open={open}
+      className="catalog-card min-w-0 rounded-2xl border border-border bg-background"
+    >
+      <summary className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 rounded-2xl p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+        <span className="row-span-2 rounded-xl bg-secondary p-2.5 text-primary">
+          <Icon className="size-5" aria-hidden="true" />
+        </span>
+        <h3 className="font-display text-base leading-6 font-semibold">{item.title}</h3>
+        <ChevronDown
+          className="faq-chevron row-span-2 size-4 text-primary transition-transform"
+          aria-hidden="true"
+        />
+        <span className="mt-1 text-xs font-bold text-primary">{item.origin}</span>
+      </summary>
+      <div className="border-t border-border px-4 pt-4 pb-5">
+        <p className="text-sm leading-7 text-muted-foreground">{item.description}</p>
+        <p className="mt-4 text-xs leading-6 break-words text-muted-foreground">
+          <span className="font-bold text-foreground">
+            {item.origin === "Ajouts OCNP" ? "Approche annoncée" : "Modules de référence"} :{" "}
+          </span>
+          {item.modules}
+        </p>
+        <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
+          <Check className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+          {item.origin === "Ajouts OCNP"
+            ? "Ajout annoncé · validation avant sortie publique"
+            : item.origin === "Modules tiers gratuits"
+              ? "Éditeur tiers · activation OCNP à vérifier"
+              : "Présence en branche 19.0 · activation OCNP à vérifier"}
+        </p>
+        {item.path ? (
+          <Link
+            to={item.path}
+            className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-primary"
+          >
+            Voir le parcours associatif <ArrowRight className="size-4" />
+          </Link>
+        ) : null}
+      </div>
+    </details>
+  );
+}
+
 function FeaturesPage() {
   const routeSearch = Route.useSearch();
   const hydrated = useHydrated();
@@ -55,14 +131,124 @@ function FeaturesPage() {
   const domain = catalogDomains.find((value) => value === search.domain) ?? "Tous";
   const query = search.q ?? "";
   const visible = filterCatalog(query, origin, domain);
+  // Les compteurs des domaines suivent la recherche et l’origine choisies.
+  const matching = filterCatalog(query, origin);
+  const groups = catalogGroups
+    .map((value) => ({ name: value, items: visible.filter((item) => item.domain === value) }))
+    .filter((group) => group.items.length);
+  // Peu de résultats d’une recherche : on les ouvre, le mot cherché est souvent dans le détail.
+  const openAll = query.trim() !== "" && visible.length <= 3;
   return (
     <>
       <PageHero
+        compact
         eyebrow="Catalogue OCNP 19"
         title="Tout un écosystème. Une seule vision associative."
-        description="Le socle Odoo Community, les extensions OCA, quelques modules tiers gratuits et les ajouts OCNP se complètent. Découvrez les fonctions par domaine et leur origine, sans confondre présence d’un module et validation d’un parcours."
-        aside={<StatusPill>Première sortie prévue · T1 2027</StatusPill>}
+        description="Le socle Odoo Community, les extensions OCA, des modules tiers gratuits et les ajouts OCNP : trouvez une fonction et son origine."
       />
+      <section className="border-b border-border bg-card" id="catalogue">
+        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-12">
+          <div className="relative max-w-2xl">
+            <Search className="absolute top-4 left-4 size-5 text-primary" aria-hidden="true" />
+            <label htmlFor="catalog-search" className="sr-only">
+              Rechercher une fonctionnalité ou un module
+            </label>
+            <input
+              id="catalog-search"
+              className="form-field pl-12"
+              placeholder="Dons, signature, bénévoles, stock, hr…"
+              value={query}
+              onChange={(event) =>
+                void navigate({
+                  search: (prev) => ({ ...prev, q: event.target.value || undefined }),
+                  replace: true,
+                  resetScroll: false,
+                })
+              }
+            />
+          </div>
+          <p className="mt-5 text-xs font-bold text-foreground" aria-hidden="true">
+            Origine
+          </p>
+          <div
+            className="-mx-5 mt-1 flex gap-2 overflow-x-auto px-5 py-1 sm:mx-0 sm:flex-wrap sm:px-0"
+            role="group"
+            aria-label="Filtrer par origine"
+          >
+            {catalogOrigins.map((value) => (
+              <FilterChip
+                key={value}
+                label={value}
+                pressed={origin === value}
+                onClick={() =>
+                  void navigate({
+                    search: (prev) => ({ ...prev, origin: value === "Toutes" ? undefined : value }),
+                    resetScroll: false,
+                  })
+                }
+              />
+            ))}
+          </div>
+          <p className="mt-3 text-xs font-bold text-foreground" aria-hidden="true">
+            Domaine
+          </p>
+          <div
+            className="-mx-5 mt-1 flex gap-2 overflow-x-auto px-5 py-1 sm:mx-0 sm:flex-wrap sm:px-0"
+            role="group"
+            aria-label="Filtrer par domaine"
+          >
+            {catalogDomains.map((value) => (
+              <FilterChip
+                key={value}
+                label={value}
+                count={
+                  value === "Tous"
+                    ? matching.length
+                    : matching.filter((item) => item.domain === value).length
+                }
+                pressed={domain === value}
+                onClick={() =>
+                  void navigate({
+                    search: (prev) => ({ ...prev, domain: value === "Tous" ? undefined : value }),
+                    resetScroll: false,
+                  })
+                }
+              />
+            ))}
+          </div>
+          <p className="mt-5 text-sm text-muted-foreground" aria-live="polite">
+            {visible.length} famille{visible.length > 1 ? "s" : ""} de fonctions affichée
+            {visible.length > 1 ? "s" : ""}
+          </p>
+          <div key={`${query}-${origin}-${domain}`} className="catalog-results">
+            {groups.map((group) => (
+              <div key={group.name} className="mt-8">
+                <h2 className="font-display text-xl font-semibold text-primary">{group.name}</h2>
+                <div className="mt-3 grid items-start gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {group.items.map((item) => (
+                    <CatalogCard key={item.title} item={item} open={openAll} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          {!visible.length ? (
+            <div className="mt-7 rounded-3xl bg-secondary/40 p-8 text-center">
+              <SearchX className="mx-auto size-8 text-primary" />
+              <h2 className="mt-4 font-display text-2xl font-semibold">
+                Aucune famille ne correspond
+              </h2>
+              <button
+                type="button"
+                className="button-secondary mt-5"
+                onClick={() => void navigate({ search: {}, resetScroll: false })}
+              >
+                Réinitialiser les filtres
+              </button>
+            </div>
+          ) : null}
+        </div>
+      </section>
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12">
         <SectionHeading
           eyebrow="Les ajouts clés"
@@ -97,7 +283,7 @@ function FeaturesPage() {
             >
               <item.icon className="size-9 text-primary" aria-hidden="true" />
               <p className="mt-5 text-xs font-bold text-primary">AJOUT OCNP 19 ANNONCÉ</p>
-              <h2 className="mt-2 font-display text-2xl font-semibold">{item.title}</h2>
+              <h3 className="mt-2 font-display text-2xl font-semibold">{item.title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-primary">
                 Explorer le parcours <ArrowRight className="size-4" />
@@ -113,153 +299,7 @@ function FeaturesPage() {
           garantie d’acceptation.
         </p>
       </section>
-      <section className="border-y border-border bg-card" id="catalogue">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              eyebrow="Explorer les fonctions"
-              title="Un catalogue lisible, du terrain au module."
-            />
-            <span className="rounded-2xl bg-secondary px-5 py-3 font-display text-xl font-semibold text-primary">
-              {featureCatalog.length} familles fonctionnelles
-            </span>
-          </div>
-          <div className="mt-9 grid gap-4 md:grid-cols-[minmax(0,1fr)_15rem]">
-            <div className="relative">
-              <Search className="absolute top-4 left-4 size-5 text-primary" aria-hidden="true" />
-              <label htmlFor="catalog-search" className="sr-only">
-                Rechercher une fonctionnalité ou un module
-              </label>
-              <input
-                id="catalog-search"
-                className="form-field pl-12"
-                placeholder="Dons, signature, bénévoles, stock, hr…"
-                value={query}
-                onChange={(event) =>
-                  void navigate({
-                    search: (prev) => ({ ...prev, q: event.target.value || undefined }),
-                    replace: true,
-                    resetScroll: false,
-                  })
-                }
-              />
-            </div>
-            <div>
-              <label htmlFor="catalog-domain" className="sr-only">
-                Filtrer par domaine
-              </label>
-              <select
-                id="catalog-domain"
-                className="form-field"
-                value={domain}
-                onChange={(event) =>
-                  void navigate({
-                    search: (prev) => ({
-                      ...prev,
-                      domain: event.target.value === "Tous" ? undefined : event.target.value,
-                    }),
-                    resetScroll: false,
-                  })
-                }
-              >
-                {catalogDomains.map((value) => (
-                  <option key={value}>{value}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filtrer par origine">
-            {catalogOrigins.map((value) => (
-              <button
-                type="button"
-                key={value}
-                aria-pressed={origin === value}
-                onClick={() =>
-                  void navigate({
-                    search: (prev) => ({ ...prev, origin: value === "Toutes" ? undefined : value }),
-                    resetScroll: false,
-                  })
-                }
-                className={`rounded-full border px-4 py-2.5 text-xs font-bold transition-colors ${origin === value ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-muted-foreground hover:border-primary hover:text-primary"}`}
-              >
-                {value}
-              </button>
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-muted-foreground" aria-live="polite">
-            {visible.length} famille{visible.length > 1 ? "s" : ""} affichée
-            {visible.length > 1 ? "s" : ""}
-          </p>
-          <div
-            key={`${query}-${origin}-${domain}`}
-            className="catalog-results mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
-          >
-            {visible.map((item) => {
-              const Icon = domainIcons[item.domain] ?? Blocks;
-              return (
-                <article
-                  key={item.title}
-                  data-reveal
-                  className="catalog-card flex min-w-0 flex-col rounded-3xl border border-border bg-background p-6"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-2xl bg-secondary p-3 text-primary">
-                      <Icon className="size-6" aria-hidden="true" />
-                    </span>
-                    <span className="rounded-full bg-secondary px-3 py-1.5 text-xs font-bold text-primary">
-                      {item.origin}
-                    </span>
-                  </div>
-                  <p className="mt-6 text-xs font-bold text-primary">{item.domain}</p>
-                  <h2 className="mt-2 font-display text-xl leading-7 font-semibold">
-                    {item.title}
-                  </h2>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.description}</p>
-                  <p className="mt-5 border-t border-border pt-4 text-xs leading-6 break-words text-muted-foreground">
-                    <span className="font-bold text-foreground">
-                      {item.origin === "Ajouts OCNP" ? "Approche annoncée" : "Modules de référence"}{" "}
-                      :{" "}
-                    </span>
-                    {item.modules}
-                  </p>
-                  <span className="mt-3 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
-                    {item.origin === "Ajouts OCNP"
-                      ? "Ajout annoncé · validation avant sortie publique"
-                      : item.origin === "Modules tiers gratuits"
-                        ? "Éditeur tiers · activation OCNP à vérifier"
-                        : "Présence en branche 19.0 · activation OCNP à vérifier"}
-                  </span>
-                  {item.path ? (
-                    <Link
-                      to={item.path}
-                      className="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-bold text-primary"
-                    >
-                      Voir le parcours associatif <ArrowRight className="size-4" />
-                    </Link>
-                  ) : null}
-                </article>
-              );
-            })}
-          </div>
-          {!visible.length ? (
-            <div className="mt-7 rounded-3xl bg-secondary/40 p-8 text-center">
-              <SearchX className="mx-auto size-8 text-primary" />
-              <h2 className="mt-4 font-display text-2xl font-semibold">
-                Aucune famille ne correspond
-              </h2>
-              <button
-                type="button"
-                className="button-secondary mt-5"
-                onClick={() => void navigate({ search: {}, resetScroll: false })}
-              >
-                Réinitialiser les filtres
-              </button>
-            </div>
-          ) : null}
-        </div>
-      </section>
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12">
+      <section className="mx-auto max-w-7xl border-t border-border px-5 py-16 sm:px-8 lg:px-12">
         <SectionHeading
           eyebrow="Inventaire et sources"
           title="Aller plus loin, sans masquer les limites."

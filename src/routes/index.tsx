@@ -14,7 +14,7 @@ import collaboration from "@/assets/ocnp-collaboration.webp.asset.json";
 import { AssociationFlow } from "@/components/association-flow";
 import { Eyebrow, SectionHeading, StatusPill } from "@/components/page-elements";
 import { createPageHead } from "@/lib/seo";
-import { BASE_MENTION, GITHUB_URL, SECOND_NAME } from "@/lib/content";
+import { BASE_MENTION, CATALOG_SIZE, GITHUB_URL, SECOND_NAME } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -72,18 +72,18 @@ function HomePage() {
           className="dot-grid absolute -inset-y-5 -right-5 hidden w-1/2 opacity-45 lg:block"
           aria-hidden="true"
         />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.03fr_0.97fr] lg:px-12 lg:py-24">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-8 sm:px-8 sm:py-20 lg:grid-cols-[1.03fr_0.97fr] lg:px-12 lg:py-24">
           <div className="hero-rise">
             <StatusPill />
-            <h1 className="mt-7 font-display text-[2.8rem] leading-[1.02] font-semibold tracking-[-0.05em] text-balance sm:text-6xl lg:text-[4.35rem]">
+            <h1 className="mt-5 font-display text-[2.35rem] leading-[1.02] font-semibold tracking-[-0.05em] sm:mt-7 sm:text-6xl sm:text-balance lg:text-[4.35rem]">
               La gestion associative,{" "}
               <span className="gradient-text">réunie autour de l’essentiel.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
+            <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:mt-7 sm:text-lg sm:leading-8">
               {/* Un seul nœud de texte : découpée, la phrase bouge à l’arrivée des polices. */}
               {`OCNP (Odoo Community for Non Profit) est un ${SECOND_NAME} : libre, auto-hébergeable et ${BASE_MENTION}.`}
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row">
               <Link to="/projet" className="button-primary">
                 Découvrir le projet <ArrowRight className="size-4" />
               </Link>
@@ -139,7 +139,10 @@ function HomePage() {
         <div className="mx-auto grid max-w-7xl sm:grid-cols-3">
           {[
             { value: "OCNP 19", label: "Le même numéro que sa base Odoo Community 19" },
-            { value: "T1 2027", label: "Première sortie publique prévue, après validation" },
+            {
+              value: String(CATALOG_SIZE),
+              label: "Familles de fonctions décrites dans le catalogue, avec leur origine",
+            },
             {
               value: "4 niveaux",
               label: "Odoo Community, modules OCA, modules tiers gratuits et ajouts OCNP",
@@ -261,10 +264,9 @@ function HomePage() {
                 Une première base réelle. Pas encore un produit fini.
               </h2>
               <p className="mt-5 max-w-xl leading-7 text-footer-muted">
-                OCNP 19, basé sur Odoo Community 19, est en test interne. La première sortie est
-                prévue au premier trimestre 2027. La distribution publique sera construite depuis le
-                code, avec un exemple facultatif sans données privées et une documentation
-                vérifiable.
+                OCNP 19, basé sur Odoo Community 19, est en test interne. La distribution publique
+                sera construite depuis le code, avec un exemple facultatif sans données privées et
+                une documentation vérifiable.
               </p>
               <Link
                 to="/feuille-de-route"
@@ -275,7 +277,7 @@ function HomePage() {
             </div>
             <div className="border-t border-footer-line p-8 sm:p-12 lg:border-t-0 lg:border-l">
               {[
-                "Première sortie publique prévue au T1 2027",
+                "Première sortie publique après validation",
                 "Aucun téléchargement public stable",
                 "Aucune donnée privée de LFM dans la distribution",
               ].map((text) => (
