@@ -696,9 +696,9 @@ export const editorialPages = {
             text: "Les consignes de signalement et les précautions à prendre pour les vulnérabilités.",
           },
           {
-            title: "LICENSE",
+            title: "LICENSES.md",
             tag: "Droits",
-            text: "La licence déclarée à la racine du dépôt, à lire sans l’étendre automatiquement aux composants tiers.",
+            text: "La licence de chaque partie du projet ; les composants tiers gardent la leur.",
           },
         ],
         links: [
@@ -707,7 +707,7 @@ export const editorialPages = {
             url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/",
           },
           {
-            label: "Matrice des modules de l’instance interne",
+            label: "Matrice des modules distribués",
             url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/docs/compat.md",
           },
           {
@@ -927,14 +927,14 @@ export const editorialPages = {
         eyebrow: "Licences et attribution",
         title: "Une licence racine ne couvre pas automatiquement tous les composants.",
         paragraphs: [
-          "Le dépôt public OCNP comporte aujourd’hui un fichier LICENSE GPL-3.0 ; la licence définitive d’OCNP sera confirmée avant la première publication, après vérification des droits sur le code initial et des licences des composants.",
+          "Les modules propres à OCNP sont sous GNU AGPL, version 3 ou ultérieure ; les scripts et le site sous GNU GPL, version 3 ; la documentation sous Creative Commons BY-SA 4.0. Les noms et les logos ne sont concédés par aucune de ces licences.",
           "Odoo Community, les modules OCA, les bibliothèques, les thèmes, les polices, les images et les autres dépendances peuvent relever de licences différentes. Le projet doit identifier chaque composant, conserver les mentions requises et vérifier la compatibilité avant diffusion.",
           "Toute contribution doit pouvoir être publiée avec les droits nécessaires. La mention publique d’un contributeur est facultative et nécessite son accord ; elle n’est jamais une contrepartie garantie.",
         ],
         links: [
           {
-            label: "Lire le fichier LICENSE",
-            url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/LICENSE",
+            label: "Lire les licences par partie",
+            url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/LICENSES.md",
           },
           {
             label: "Lire les règles de contribution",
