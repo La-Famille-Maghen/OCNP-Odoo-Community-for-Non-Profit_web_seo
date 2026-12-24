@@ -2,8 +2,8 @@
   "date": "2026-12-24",
   "dateLabel": "24 décembre 2026",
   "modules": {
-    "installed": 33,
-    "total": 33
+    "installed": 35,
+    "total": 35
   },
   "together": true,
   "journeys": [
@@ -29,7 +29,7 @@
       "title": "Rapprochement bancaire",
       "text": "Une ligne de relevé est rapprochée d’une facture, qui passe à « payée ».",
       "status": "reserve",
-      "note": "Il faut d’abord donner à la personne qui tient les comptes un droit qu’Odoo n’attribue à personne, pas même à l’administrateur."
+      "note": "Il faut d’abord donner à la personne qui tient les comptes le rôle « Trésorier » : il n’est attribué à personne, pas même à l’administrateur."
     },
     {
       "title": "Événements",
