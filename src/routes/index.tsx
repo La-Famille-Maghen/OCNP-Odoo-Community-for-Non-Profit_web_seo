@@ -265,12 +265,17 @@ function HomePage() {
               </figure>
             ))}
           </div>
-          <Link
-            to="/etat-des-fonctions/"
-            className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-primary"
-          >
-            Ce qui a été essayé, et ce qui ne l’a pas été <ArrowRight className="size-4" />
-          </Link>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link to="/par-ou-commencer/" className="button-primary">
+              Par où commencer ? <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              to="/etat-des-fonctions/"
+              className="inline-flex items-center gap-2 text-sm font-bold text-primary"
+            >
+              Ce qui a été essayé, et ce qui ne l’a pas été <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

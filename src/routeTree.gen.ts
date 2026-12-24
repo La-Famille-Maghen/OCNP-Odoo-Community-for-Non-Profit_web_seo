@@ -24,6 +24,7 @@ import { Route as FeuilleDeRouteRouteImport } from './routes/feuille-de-route'
 import { Route as FonctionnalitesRouteImport } from './routes/fonctionnalites'
 import { Route as GouvernanceRouteImport } from './routes/gouvernance'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as ParOuCommencerRouteImport } from './routes/par-ou-commencer'
 import { Route as ProjetRouteImport } from './routes/projet'
 import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as SecuriteRouteImport } from './routes/securite'
@@ -109,6 +110,11 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   path: '/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParOuCommencerRoute = ParOuCommencerRouteImport.update({
+  id: '/par-ou-commencer',
+  path: '/par-ou-commencer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjetRoute = ProjetRouteImport.update({
   id: '/projet',
   path: '/projet',
@@ -176,6 +182,7 @@ export interface FileRoutesByFullPath {
   '/fonctionnalites': typeof FonctionnalitesRoute
   '/gouvernance': typeof GouvernanceRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/par-ou-commencer': typeof ParOuCommencerRoute
   '/projet': typeof ProjetRoute
   '/ressources': typeof RessourcesRoute
   '/securite': typeof SecuriteRoute
@@ -202,6 +209,7 @@ export interface FileRoutesByTo {
   '/fonctionnalites': typeof FonctionnalitesRoute
   '/gouvernance': typeof GouvernanceRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/par-ou-commencer': typeof ParOuCommencerRoute
   '/projet': typeof ProjetRoute
   '/ressources': typeof RessourcesRoute
   '/securite': typeof SecuriteRoute
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/fonctionnalites': typeof FonctionnalitesRoute
   '/gouvernance': typeof GouvernanceRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/par-ou-commencer': typeof ParOuCommencerRoute
   '/projet': typeof ProjetRoute
   '/ressources': typeof RessourcesRoute
   '/securite': typeof SecuriteRoute
@@ -257,6 +266,7 @@ export interface FileRouteTypes {
     | '/fonctionnalites'
     | '/gouvernance'
     | '/mentions-legales'
+    | '/par-ou-commencer'
     | '/projet'
     | '/ressources'
     | '/securite'
@@ -283,6 +293,7 @@ export interface FileRouteTypes {
     | '/fonctionnalites'
     | '/gouvernance'
     | '/mentions-legales'
+    | '/par-ou-commencer'
     | '/projet'
     | '/ressources'
     | '/securite'
@@ -309,6 +320,7 @@ export interface FileRouteTypes {
     | '/fonctionnalites'
     | '/gouvernance'
     | '/mentions-legales'
+    | '/par-ou-commencer'
     | '/projet'
     | '/ressources'
     | '/securite'
@@ -336,6 +348,7 @@ export interface RootRouteChildren {
   FonctionnalitesRoute: typeof FonctionnalitesRoute
   GouvernanceRoute: typeof GouvernanceRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
+  ParOuCommencerRoute: typeof ParOuCommencerRoute
   ProjetRoute: typeof ProjetRoute
   RessourcesRoute: typeof RessourcesRoute
   SecuriteRoute: typeof SecuriteRoute
@@ -454,6 +467,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/par-ou-commencer': {
+      id: '/par-ou-commencer'
+      path: '/par-ou-commencer'
+      fullPath: '/par-ou-commencer'
+      preLoaderRoute: typeof ParOuCommencerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projet': {
       id: '/projet'
       path: '/projet'
@@ -536,6 +556,7 @@ const rootRouteChildren: RootRouteChildren = {
   FonctionnalitesRoute: FonctionnalitesRoute,
   GouvernanceRoute: GouvernanceRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
+  ParOuCommencerRoute: ParOuCommencerRoute,
   ProjetRoute: ProjetRoute,
   RessourcesRoute: RessourcesRoute,
   SecuriteRoute: SecuriteRoute,

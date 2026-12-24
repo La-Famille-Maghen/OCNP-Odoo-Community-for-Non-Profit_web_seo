@@ -149,6 +149,12 @@ function FeaturesPage() {
       />
       <section className="border-b border-border bg-card" id="catalogue">
         <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-12">
+          <Link
+            to="/par-ou-commencer/"
+            className="mb-5 inline-flex items-center gap-2 text-sm font-bold text-primary"
+          >
+            Trop de choix ? Répondez à trois questions <ArrowRight className="size-4" />
+          </Link>
           <div className="relative max-w-2xl">
             <Search className="absolute top-4 left-4 size-5 text-primary" aria-hidden="true" />
             <label htmlFor="catalog-search" className="sr-only">

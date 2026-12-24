@@ -17,6 +17,7 @@ const footerGroups = [
       { to: "/autres-projets", label: "Autres Projets" },
       { to: "/association", label: "La Famille Maghen" },
       { to: "/feuille-de-route", label: "État d’avancement" },
+      { to: "/par-ou-commencer", label: "Par où commencer" },
       { to: "/etat-des-fonctions", label: "Ce qui a été essayé" },
       { to: "/gouvernance", label: "Gouvernance et licences" },
     ],

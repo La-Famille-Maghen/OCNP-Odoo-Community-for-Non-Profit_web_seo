@@ -58,4 +58,6 @@ DNS : CNAME `ocnp` vers `la-famille-maghen.github.io`, en « DNS only ».
 - `src/lib/proofs.json` alimente la page « Où en est chaque fonction ». Il est **généré** par
   `python scripts/preuves_site.py`, à la racine du dépôt principal, à partir du rapport de
   l’essai sur base vierge : ne pas le modifier à la main. `--check` signale qu’il est périmé.
+- `src/lib/diagnostic.ts` relie les besoins de la page « Par où commencer » au catalogue et aux
+  parcours essayés, par leurs titres ; les tests échouent si l’un d’eux change.
 - `src/routeTree.gen.ts` est produit par la construction : ne pas le modifier à la main.

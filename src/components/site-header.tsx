@@ -37,6 +37,11 @@ const navigationGroups = [
         description: "Catalogue Community, OCA et ajouts OCNP",
       },
       {
+        to: "/par-ou-commencer",
+        label: "Par où commencer",
+        description: "Trois questions sur votre association",
+      },
+      {
         to: "/etat-des-fonctions",
         label: "Où en est chaque fonction",
         description: "Ce qui a été essayé, avec la date",

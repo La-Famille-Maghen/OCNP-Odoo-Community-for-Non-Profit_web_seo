@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CircleAlert, CircleCheck, CircleDashed, CircleX } from "lucide-react";
+import { ArrowRight, CircleDashed } from "lucide-react";
 import { PageHero, SectionHeading, StatusPill } from "@/components/page-elements";
+import { ProofBadge } from "@/components/proof-badge";
 import { GITHUB_URL } from "@/lib/content";
+import type { NeedStatus } from "@/lib/diagnostic";
 import proofs from "@/lib/proofs.json";
 import { createPageHead } from "@/lib/seo";
 
@@ -15,16 +17,6 @@ export const Route = createFileRoute("/etat-des-fonctions")({
     ),
   component: ProofsPage,
 });
-
-const statuses = {
-  reussi: { label: "Essai réussi", Icon: CircleCheck, tone: "bg-secondary text-primary" },
-  reserve: {
-    label: "Réussi avec réserve",
-    Icon: CircleAlert,
-    tone: "bg-accent text-accent-foreground",
-  },
-  echec: { label: "En échec", Icon: CircleX, tone: "bg-muted text-muted-foreground" },
-} as const;
 
 const notTried = [
   "Le paiement en ligne et le prélèvement automatique",
@@ -101,30 +93,22 @@ function ProofsPage() {
             description="Chaque parcours est joué par un programme, avec le compte administrateur, puis effacé. Il montre que l’enchaînement aboutit, pas que les écrans sont commodes."
           />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {proofs.journeys.map((journey) => {
-              const { label, Icon, tone } = statuses[journey.status as keyof typeof statuses];
-              return (
-                <li
-                  key={journey.title}
-                  data-reveal
-                  className="rounded-3xl border border-border bg-card p-6"
-                >
-                  <span
-                    className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ${tone}`}
-                  >
-                    <Icon className="size-3.5" aria-hidden="true" />
-                    {label}
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-semibold">{journey.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{journey.text}</p>
-                  {journey.note ? (
-                    <p className="mt-3 border-l-2 border-primary/40 pl-3 text-sm leading-7">
-                      {journey.note}
-                    </p>
-                  ) : null}
-                </li>
-              );
-            })}
+            {proofs.journeys.map((journey) => (
+              <li
+                key={journey.title}
+                data-reveal
+                className="rounded-3xl border border-border bg-card p-6"
+              >
+                <ProofBadge status={journey.status as NeedStatus} />
+                <h3 className="mt-4 font-display text-lg font-semibold">{journey.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">{journey.text}</p>
+                {journey.note ? (
+                  <p className="mt-3 border-l-2 border-primary/40 pl-3 text-sm leading-7">
+                    {journey.note}
+                  </p>
+                ) : null}
+              </li>
+            ))}
           </ul>
         </div>
       </section>

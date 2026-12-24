@@ -23,6 +23,7 @@ const pageLabels: Record<PagePath, string> = {
   "/securite": "Sécurité",
   "/feuille-de-route": "Feuille de route",
   "/etat-des-fonctions": "Où en est chaque fonction",
+  "/par-ou-commencer": "Par où commencer",
   "/documentation": "Documentation",
   "/contribuer": "Contribuer",
   "/gouvernance": "Gouvernance",
