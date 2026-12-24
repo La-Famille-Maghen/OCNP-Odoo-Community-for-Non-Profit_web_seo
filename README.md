@@ -53,4 +53,6 @@ DNS : CNAME `ocnp` vers `la-famille-maghen.github.io`, en « DNS only ».
 - Les textes sont des données (`src/lib/content.ts`, `editorial-pages.ts`, `feature-catalog.ts`) :
   une correction se fait à un seul endroit. Titres et descriptions sont dans `page-meta.ts`.
 - Seul `dist/pages` est publié : des fichiers statiques, sans serveur.
+- `public/img/captures/` : écrans de la base d'exemple du dépôt principal (`distribution/`, option
+  `--demo`), en 640 et 1280 pixels de large. À refaire quand ces écrans changent.
 - `src/routeTree.gen.ts` est produit par la construction : ne pas le modifier à la main.

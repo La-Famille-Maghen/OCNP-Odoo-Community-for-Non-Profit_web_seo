@@ -61,6 +61,34 @@ const principles = [
   },
 ];
 
+// Captures de la base d'exemple (module ocnp_demo du dépôt principal), en 640 × 280 et 1280 × 560 pixels.
+const screens = [
+  {
+    name: "dons",
+    title: "Dons et cotisations",
+    text: "Enregistrés avec les outils de vente d’Odoo : qui, quand et combien.",
+    alt: "Liste de cinq dons et cotisations d’exemple avec leur auteur, leur date et leur montant",
+  },
+  {
+    name: "missions",
+    title: "Missions bénévoles",
+    text: "À pourvoir, pourvues, terminées : l’équipe voit où il manque du monde.",
+    alt: "Tableau de missions bénévoles d’exemple en trois colonnes : à pourvoir, pourvue et terminée",
+  },
+  {
+    name: "evenements",
+    title: "Événements publics",
+    text: "La page du site où s’annoncent les rendez-vous de l’association.",
+    alt: "Page web présentant trois événements d’exemple avec leur date et leur lieu",
+  },
+  {
+    name: "partenariats",
+    title: "Subventions et partenariats",
+    text: "Chaque dossier avance d’une étape à l’autre, avec son montant.",
+    alt: "Suivi de quatre dossiers d’exemple : nouveau, qualifié, proposition et gagné",
+  },
+];
+
 function HomePage() {
   return (
     <>
@@ -199,6 +227,44 @@ function HomePage() {
           <Link to="/fonctionnalites/" className="button-secondary">
             Explorer le périmètre fonctionnel <ArrowRight className="size-4" />
           </Link>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-card">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+          <SectionHeading
+            eyebrow="Aperçu"
+            title="Le logiciel, écran par écran."
+            description="Une base d’exemple : les écrans d’Odoo Community 19, sans habillage propre à OCNP, avec les données publiques de La Famille Maghen et des opérations inventées. Ils peuvent changer avant la publication."
+          />
+          <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
+            {screens.map((screen) => (
+              <figure key={screen.name} data-reveal>
+                <a
+                  href={`/img/captures/${screen.name}-1280.webp`}
+                  className="block overflow-hidden rounded-2xl border border-border bg-background shadow-lg shadow-secondary/60"
+                >
+                  <img
+                    src={`/img/captures/${screen.name}-1280.webp`}
+                    srcSet={`/img/captures/${screen.name}-640.webp 640w, /img/captures/${screen.name}-1280.webp 1280w`}
+                    sizes="(min-width: 1280px) 576px, (min-width: 768px) 46vw, calc(100vw - 2.5rem)"
+                    alt={screen.alt}
+                    width={1280}
+                    height={560}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full"
+                  />
+                </a>
+                <figcaption className="mt-4">
+                  <h3 className="font-display text-xl font-semibold tracking-tight">
+                    {screen.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">{screen.text}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
