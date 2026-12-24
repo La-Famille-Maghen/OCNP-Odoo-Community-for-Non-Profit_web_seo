@@ -18,6 +18,7 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContribuerRouteImport } from './routes/contribuer'
 import { Route as DocumentationRouteImport } from './routes/documentation'
+import { Route as EtatDesFonctionsRouteImport } from './routes/etat-des-fonctions'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeuilleDeRouteRouteImport } from './routes/feuille-de-route'
 import { Route as FonctionnalitesRouteImport } from './routes/fonctionnalites'
@@ -76,6 +77,11 @@ const ContribuerRoute = ContribuerRouteImport.update({
 const DocumentationRoute = DocumentationRouteImport.update({
   id: '/documentation',
   path: '/documentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EtatDesFonctionsRoute = EtatDesFonctionsRouteImport.update({
+  id: '/etat-des-fonctions',
+  path: '/etat-des-fonctions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/contribuer': typeof ContribuerRoute
   '/documentation': typeof DocumentationRoute
+  '/etat-des-fonctions': typeof EtatDesFonctionsRoute
   '/faq': typeof FaqRoute
   '/feuille-de-route': typeof FeuilleDeRouteRoute
   '/fonctionnalites': typeof FonctionnalitesRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/contribuer': typeof ContribuerRoute
   '/documentation': typeof DocumentationRoute
+  '/etat-des-fonctions': typeof EtatDesFonctionsRoute
   '/faq': typeof FaqRoute
   '/feuille-de-route': typeof FeuilleDeRouteRoute
   '/fonctionnalites': typeof FonctionnalitesRoute
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/contribuer': typeof ContribuerRoute
   '/documentation': typeof DocumentationRoute
+  '/etat-des-fonctions': typeof EtatDesFonctionsRoute
   '/faq': typeof FaqRoute
   '/feuille-de-route': typeof FeuilleDeRouteRoute
   '/fonctionnalites': typeof FonctionnalitesRoute
@@ -242,6 +251,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/contribuer'
     | '/documentation'
+    | '/etat-des-fonctions'
     | '/faq'
     | '/feuille-de-route'
     | '/fonctionnalites'
@@ -267,6 +277,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/contribuer'
     | '/documentation'
+    | '/etat-des-fonctions'
     | '/faq'
     | '/feuille-de-route'
     | '/fonctionnalites'
@@ -292,6 +303,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/contribuer'
     | '/documentation'
+    | '/etat-des-fonctions'
     | '/faq'
     | '/feuille-de-route'
     | '/fonctionnalites'
@@ -318,6 +330,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ContribuerRoute: typeof ContribuerRoute
   DocumentationRoute: typeof DocumentationRoute
+  EtatDesFonctionsRoute: typeof EtatDesFonctionsRoute
   FaqRoute: typeof FaqRoute
   FeuilleDeRouteRoute: typeof FeuilleDeRouteRoute
   FonctionnalitesRoute: typeof FonctionnalitesRoute
@@ -397,6 +410,13 @@ declare module '@tanstack/react-router' {
       path: '/documentation'
       fullPath: '/documentation'
       preLoaderRoute: typeof DocumentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/etat-des-fonctions': {
+      id: '/etat-des-fonctions'
+      path: '/etat-des-fonctions'
+      fullPath: '/etat-des-fonctions'
+      preLoaderRoute: typeof EtatDesFonctionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -510,6 +530,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ContribuerRoute: ContribuerRoute,
   DocumentationRoute: DocumentationRoute,
+  EtatDesFonctionsRoute: EtatDesFonctionsRoute,
   FaqRoute: FaqRoute,
   FeuilleDeRouteRoute: FeuilleDeRouteRoute,
   FonctionnalitesRoute: FonctionnalitesRoute,

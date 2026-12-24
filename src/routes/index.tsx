@@ -265,6 +265,12 @@ function HomePage() {
               </figure>
             ))}
           </div>
+          <Link
+            to="/etat-des-fonctions/"
+            className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-primary"
+          >
+            Ce qui a été essayé, et ce qui ne l’a pas été <ArrowRight className="size-4" />
+          </Link>
         </div>
       </section>
 

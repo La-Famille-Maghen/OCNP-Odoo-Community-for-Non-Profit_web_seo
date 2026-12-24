@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-24",
+  "dateLabel": "24 décembre 2026",
+  "modules": {
+    "installed": 30,
+    "total": 30
+  },
+  "together": true,
+  "journeys": [
+    {
+      "title": "Adhésion et cotisation",
+      "text": "Une commande de cotisation fait de la personne un membre ; la facture est réglée et enregistrée au compte des cotisations.",
+      "status": "reussi",
+      "note": ""
+    },
+    {
+      "title": "Don",
+      "text": "Un don est facturé, réglé et enregistré au compte des dons.",
+      "status": "reussi",
+      "note": ""
+    },
+    {
+      "title": "Don régulier",
+      "text": "Un abonnement de don produit sa facture. Le prélèvement automatique n’est pas essayé.",
+      "status": "reussi",
+      "note": ""
+    },
+    {
+      "title": "Rapprochement bancaire",
+      "text": "Une ligne de relevé est rapprochée d’une facture, qui passe à « payée ».",
+      "status": "reserve",
+      "note": "Il faut d’abord donner à la personne qui tient les comptes un droit qu’Odoo n’attribue à personne, pas même à l’administrateur."
+    },
+    {
+      "title": "Événements",
+      "text": "Des inscriptions remplissent les places, puis la présence est notée.",
+      "status": "reussi",
+      "note": ""
+    },
+    {
+      "title": "Missions bénévoles",
+      "text": "Une mission passe d’une étape à l’autre, jusqu’à « terminée ».",
+      "status": "reussi",
+      "note": ""
+    },
+    {
+      "title": "Subventions",
+      "text": "Un dossier de demande avance jusqu’à « gagné ».",
+      "status": "reussi",
+      "note": ""
+    },
+    {
+      "title": "Demandes d’aide",
+      "text": "Une demande est ouverte, puis close.",
+      "status": "reussi",
+      "note": ""
+    },
+    {
+      "title": "Documents",
+      "text": "Une page modifiée garde ses versions successives.",
+      "status": "reussi",
+      "note": ""
+    }
+  ]
+}

@@ -37,6 +37,11 @@ const navigationGroups = [
         description: "Catalogue Community, OCA et ajouts OCNP",
       },
       {
+        to: "/etat-des-fonctions",
+        label: "Où en est chaque fonction",
+        description: "Ce qui a été essayé, avec la date",
+      },
+      {
         to: "/fonctionnalites/dons-adhesions",
         label: "Dons et adhésions",
         description: "Engagements, cotisations et donateurs",

@@ -31,6 +31,7 @@ export const pagePaths = [
   "/architecture",
   "/securite",
   "/feuille-de-route",
+  "/etat-des-fonctions",
   "/documentation",
   "/contribuer",
   "/gouvernance",

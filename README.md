@@ -55,4 +55,7 @@ DNS : CNAME `ocnp` vers `la-famille-maghen.github.io`, en « DNS only ».
 - Seul `dist/pages` est publié : des fichiers statiques, sans serveur.
 - `public/img/captures/` : écrans de la base d'exemple du dépôt principal (`distribution/`, option
   `--demo`), en 640 et 1280 pixels de large. À refaire quand ces écrans changent.
+- `src/lib/proofs.json` alimente la page « Où en est chaque fonction ». Il est **généré** par
+  `python scripts/preuves_site.py`, à la racine du dépôt principal, à partir du rapport de
+  l’essai sur base vierge : ne pas le modifier à la main. `--check` signale qu’il est périmé.
 - `src/routeTree.gen.ts` est produit par la construction : ne pas le modifier à la main.
