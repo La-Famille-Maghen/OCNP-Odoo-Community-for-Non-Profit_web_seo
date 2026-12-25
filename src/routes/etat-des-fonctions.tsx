@@ -23,7 +23,7 @@ const notTried = [
   "Les droits des rôles autres que la trésorerie : bureau, secrétariat, bénévoles",
   "L’import d’un relevé d’une vraie banque",
   "Le confort des écrans au quotidien, sur ordinateur et sur téléphone",
-  "L’envoi des courriels et des relances",
+  "L’envoi des courriels par un vrai fournisseur, et les relances",
   "La signature électronique",
   "Le bilan et le compte de résultat sur une année de comptes réels",
   "La sauvegarde et la restauration des données",
