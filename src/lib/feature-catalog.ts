@@ -32,8 +32,9 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Finance",
     origin: "Ajouts OCNP",
     description:
-      "Plan comptable des associations, rôle « Trésorier », bilan et compte de résultat, ajoutés par La Famille Maghen et essayés sur une base vierge. Ils restent à faire valider par un expert-comptable ; les exports ne sont pas essayés.",
-    modules: "l10n_fr_association, account_group_treasurer, l10n_fr_association_mis_report",
+      "Plan comptable des associations, rôle « Trésorier », bilan et compte de résultat tout préparés, ajoutés par La Famille Maghen et essayés sur une base vierge. Ils restent à faire valider par un expert-comptable ; les exports ne sont pas essayés.",
+    modules:
+      "l10n_fr_association, account_group_treasurer, l10n_fr_association_mis_report, l10n_fr_association_mis_report_instance",
     path: "/fonctionnalites/finance-documents",
   },
   {
@@ -41,8 +42,9 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Finance",
     origin: "Ajouts OCNP",
     description:
-      "Conventions, accords et documents à signer ; niveau de signature, identité, preuve et conservation à qualifier. Aucune certification eIDAS n’est présumée.",
-    modules: "Intégration OCNP ; maghen_esignatures_light en test interne",
+      "Envoi de documents à signer par eSignatures.com, un service payant. Les connecteurs s’installent et passent leurs tests sur une base vierge ; aucun envoi avec un compte réel n’a été essayé. Aucune certification eIDAS n’est présumée.",
+    modules:
+      "sign_esignatures_com, sign_esignatures_com_crm, sign_esignatures_com_hr, sign_esignatures_com_hr_recruitment, sign_esignatures_com_sharepoint",
     path: "/fonctionnalites/finance-documents",
   },
   {
@@ -448,9 +450,9 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Finance",
     origin: "Modules OCA",
     description:
-      "Import de relevés et rapprochement des écritures. Essayé sur une base vierge ; aucun relevé d’une vraie banque n’a encore été importé.",
+      "Import de relevés (CAMT, CSV, TXT, XLSX) et rapprochement des écritures. Essayé sur une base vierge ; aucun relevé d’une vraie banque n’a encore été importé.",
     modules:
-      "account_reconcile_oca, account_statement_base, account_statement_import_base, account_statement_import_file, account_statement_import_camt, account_statement_import_sheet_file, account_statement_import_file_reconcile_oca",
+      "account_reconcile_oca, account_statement_base, account_statement_import_base, account_statement_import_file, account_statement_import_camt, account_statement_import_sheet_file, account_statement_import_sheet_file_xlsx, account_statement_import_xlsx_cells, account_statement_import_file_reconcile_oca",
   },
   {
     title: "Budgets et tableaux de gestion",
