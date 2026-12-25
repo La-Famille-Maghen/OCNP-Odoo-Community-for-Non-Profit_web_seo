@@ -61,9 +61,9 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Équipes",
     origin: "Ajouts OCNP",
     description:
-      "Référence d’offre, tri des messages, accusé de réception sur option et relais depuis l’assistance, essayés avec des courriels fabriqués et un serveur de courrier local ; un vrai fournisseur reste à essayer. L’évaluation des CV par un service d’IA externe est désactivée par défaut ; à n’activer qu’après information des candidats et avis juridique.",
+      "Référence d’offre, tri des messages, accusé de réception sur option et relais depuis l’assistance, essayés avec des courriels fabriqués et un serveur de courrier local ; un vrai fournisseur reste à essayer. Un courriel que le traitement rejette est conservé et rejouable. L’évaluation des CV par un service d’IA externe est désactivée par défaut ; à n’activer qu’après information des candidats et avis juridique.",
     modules:
-      "hr_recruitment_mail_reference, hr_recruitment_mail_triage, hr_recruitment_helpdesk_mgmt, hr_recruitment_ai_screening, mail_gateway_no_echo",
+      "hr_recruitment_mail_reference, hr_recruitment_mail_triage, hr_recruitment_helpdesk_mgmt, hr_recruitment_ai_screening, mail_gateway_no_echo, fetchmail_keep_failed",
     path: "/fonctionnalites/benevolat-stages",
   },
   {
@@ -473,10 +473,10 @@ export const featureCatalog: CatalogItem[] = [
   {
     title: "Rôles et journal d’audit",
     domain: "Pilotage",
-    origin: "Modules OCA",
+    origin: "Ajouts OCNP",
     description:
-      "Regroupement des droits par rôle et trace des modifications. Installé sur une base vierge ; usage non essayé.",
-    modules: "base_user_role, auditlog",
+      "Rôles « Secrétaire », « Bénévole » et « Trésorier » préparés à partir d’un module OCA, et trace des modifications. L’attribution des rôles est essayée sur une base vierge ; le journal d’audit ne l’est pas.",
+    modules: "base_user_role, base_user_role_association, auditlog",
   },
   {
     title: "Identifiants SIREN et SIRET",

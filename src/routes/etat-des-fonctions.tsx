@@ -20,7 +20,7 @@ export const Route = createFileRoute("/etat-des-fonctions")({
 
 const notTried = [
   "Le paiement en ligne et le prélèvement automatique",
-  "Les droits des rôles autres que la trésorerie : bureau, secrétariat, bénévoles",
+  "Les écrans avec les rôles « Secrétaire » et « Bénévole », tâche par tâche",
   "L’import d’un relevé d’une vraie banque",
   "Le confort des écrans au quotidien, sur ordinateur et sur téléphone",
   "L’envoi des courriels par un vrai fournisseur, et les relances",
