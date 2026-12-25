@@ -507,6 +507,8 @@ export const editorialPages = {
         id: "guides",
         eyebrow: "Documentation cible",
         title: "Les guides qui accompagneront une version vérifiable.",
+        intro:
+          "Une première série est déjà en ligne : des tâches courantes d’une association, montrées à l’écran.",
         cards: [
           {
             title: "Installation propre",
@@ -537,6 +539,12 @@ export const editorialPages = {
             title: "Notes de version",
             tag: "Tous les publics",
             text: "Changements, corrections, migrations, incompatibilités connues et actions nécessaires avant mise à jour.",
+          },
+        ],
+        links: [
+          {
+            label: "Lire les guides d’utilisation",
+            url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/docs/guides/README.md",
           },
         ],
       },

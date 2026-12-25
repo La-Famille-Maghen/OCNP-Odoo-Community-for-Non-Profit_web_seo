@@ -32,8 +32,8 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Finance",
     origin: "Ajouts OCNP",
     description:
-      "Plan comptable associatif, écritures et organisation comptable complète : ajout annoncé par La Famille Maghen pour OCNP 19. États et exports à valider métier.",
-    modules: "Paramétrage OCNP",
+      "Plan comptable des associations, rôle « Trésorier », bilan et compte de résultat, ajoutés par La Famille Maghen et essayés sur une base vierge. Ils restent à faire valider par un expert-comptable ; les exports ne sont pas essayés.",
+    modules: "l10n_fr_association, account_group_treasurer, l10n_fr_association_mis_report",
     path: "/fonctionnalites/finance-documents",
   },
   {
@@ -423,7 +423,7 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Collecte",
     origin: "Modules OCA",
     description:
-      "Abonnements périodiques étudiés pour les engagements réguliers ; ne constitue pas un reçu fiscal. En test interne, non validé sur une base vierge.",
+      "Abonnements périodiques pour les engagements réguliers ; ne constitue pas un reçu fiscal. Essayé sur une base vierge jusqu’à la facture ; le prélèvement automatique ne l’est pas.",
     modules: "subscription_oca",
   },
   {
@@ -431,7 +431,7 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Relations",
     origin: "Modules OCA",
     description:
-      "Suivi des demandes reçues par équipe et par étape. En test interne, non validé sur une base vierge.",
+      "Suivi des demandes reçues par équipe et par étape. Essayé sur une base vierge : une demande s’ouvre puis se clôt.",
     modules: "helpdesk_mgmt",
   },
   {
@@ -439,7 +439,7 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Finance",
     origin: "Modules OCA",
     description:
-      "Import de relevés et rapprochement des écritures. En test interne, non validé sur une base vierge.",
+      "Import de relevés et rapprochement des écritures. Essayé sur une base vierge ; aucun relevé d’une vraie banque n’a encore été importé.",
     modules:
       "account_reconcile_oca, account_statement_base, account_statement_import_base, account_statement_import_file, account_statement_import_camt, account_statement_import_sheet_file, account_statement_import_file_reconcile_oca",
   },
@@ -448,7 +448,7 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Finance",
     origin: "Modules OCA",
     description:
-      "Suivi budgétaire et états de gestion paramétrables. En test interne, non validé sur une base vierge.",
+      "Suivi budgétaire et états de gestion paramétrables. Sur une base vierge, le bilan et le compte de résultat associatifs s’affichent ; les budgets ne sont pas essayés.",
     modules: "account_budget_oca, mis_builder",
   },
   {
@@ -456,7 +456,7 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Pilotage",
     origin: "Modules OCA",
     description:
-      "Pages de procédures, liens et accès par groupe. En test interne, non validé sur une base vierge.",
+      "Pages de procédures, liens et accès par groupe. Sur une base vierge, une page garde ses versions ; les accès par groupe ne sont pas essayés.",
     modules: "document_page, document_knowledge, document_url, document_page_access_group",
   },
   {
@@ -464,7 +464,7 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Pilotage",
     origin: "Modules OCA",
     description:
-      "Regroupement des droits par rôle et trace des modifications. En test interne, non validé sur une base vierge.",
+      "Regroupement des droits par rôle et trace des modifications. Installé sur une base vierge ; usage non essayé.",
     modules: "base_user_role, auditlog",
   },
   {
@@ -472,7 +472,7 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Relations",
     origin: "Modules OCA",
     description:
-      "Identifiants français sur les fiches des organisations. En test interne, non validé sur une base vierge.",
+      "Identifiants français sur les fiches des organisations. Installé sur une base vierge ; usage non essayé.",
     modules: "l10n_fr_siret",
   },
   {
@@ -480,7 +480,7 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Pilotage",
     origin: "Modules OCA",
     description:
-      "Configuration par environnement, alertes, suivi d’erreurs et exports. En test interne, non validé sur une base vierge.",
+      "Configuration par environnement, alertes, suivi d’erreurs et exports. Installés sur une base vierge ; usage non essayé.",
     modules:
       "server_environment, server_environment_ir_config_parameter, sentry, scheduler_error_mailer, report_xlsx, date_range, project_hr, project_task_description_template",
   },

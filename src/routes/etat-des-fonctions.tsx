@@ -20,15 +20,20 @@ export const Route = createFileRoute("/etat-des-fonctions")({
 
 const notTried = [
   "Le paiement en ligne et le prélèvement automatique",
-  "Les droits de chaque rôle : bureau, trésorerie, bénévoles",
+  "Les droits des rôles autres que la trésorerie : bureau, secrétariat, bénévoles",
+  "L’import d’un relevé d’une vraie banque",
   "Le confort des écrans au quotidien, sur ordinateur et sur téléphone",
   "L’envoi des courriels et des relances",
   "La signature électronique",
-  "Le bilan et le compte de résultat d’une association",
+  "Le bilan et le compte de résultat sur une année de comptes réels",
   "La sauvegarde et la restauration des données",
 ];
 
 const sources = [
+  {
+    label: "Les guides pas à pas, avec captures d’écran",
+    url: `${GITHUB_URL}blob/main/docs/guides/README.md`,
+  },
   {
     label: "Les essais rejoués sur GitHub",
     url: `${GITHUB_URL}actions/workflows/installation.yml`,
