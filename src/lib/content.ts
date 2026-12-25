@@ -1,7 +1,7 @@
 export const OCNP_VERSION = "19";
 export const RELEASE_TARGET = "Premier trimestre 2027";
 // Recopié ici pour que l’accueil ne charge pas tout le catalogue ; un test le garde exact.
-export const CATALOG_SIZE = 55;
+export const CATALOG_SIZE = 56;
 export const SECOND_NAME = "Outil Collaboratif Numérique Partagé";
 export const BASE_MENTION = `basé sur Odoo Community ${OCNP_VERSION}`;
 

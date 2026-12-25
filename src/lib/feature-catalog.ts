@@ -51,8 +51,17 @@ export const featureCatalog: CatalogItem[] = [
     origin: "Ajouts OCNP",
     description:
       "Dossiers et coordination dans un environnement commun, avec des parcours et droits distincts selon le statut. La paie et les connexions à des portails externes ne sont pas promises.",
+    modules: "Adaptation OCNP ; maghen_hr_career_menu en test interne",
+    path: "/fonctionnalites/benevolat-stages",
+  },
+  {
+    title: "Candidatures reçues par courriel",
+    domain: "Équipes",
+    origin: "Ajouts OCNP",
+    description:
+      "Référence d’offre, tri des messages, accusé de réception sur option et relais depuis l’assistance, vérifiés par des tests automatiques mais pas encore à l’écran. L’évaluation des CV par un service d’IA externe est désactivée par défaut ; à n’activer qu’après information des candidats et avis juridique.",
     modules:
-      "Adaptation OCNP ; maghen_hr_career_menu, maghen_hr_recruitment_routing en test interne",
+      "hr_recruitment_mail_reference, hr_recruitment_mail_triage, hr_recruitment_helpdesk_mgmt, hr_recruitment_ai_screening, mail_gateway_no_echo",
     path: "/fonctionnalites/benevolat-stages",
   },
   {
