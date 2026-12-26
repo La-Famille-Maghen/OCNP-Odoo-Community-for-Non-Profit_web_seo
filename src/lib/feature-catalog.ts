@@ -435,7 +435,7 @@ export const featureCatalog: CatalogItem[] = [
     origin: "Modules OCA",
     description:
       "Abonnements périodiques pour les engagements réguliers ; ne constitue pas un reçu fiscal. Essayé sur une base vierge jusqu’à la facture ; le prélèvement automatique ne l’est pas.",
-    modules: "subscription_oca",
+    modules: "subscription_oca, subscription_oca_partner_access",
   },
   {
     title: "Assistance et demandes",
