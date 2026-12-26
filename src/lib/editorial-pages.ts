@@ -487,16 +487,16 @@ export const editorialPages = {
     eyebrow: "Documentation",
     title: "Comprendre avant d’installer. Vérifier avant d’exploiter.",
     description:
-      "La documentation publique d’installation n’est pas encore disponible. Cette page présente les repères déjà utiles et les guides nécessaires à une future distribution fiable.",
+      "Un guide d’essai et une première procédure d’installation réelle sont publiés sur GitHub. OCNP n’est pas publié : cette page dit ce qui existe, ce qui reste à éprouver et comment s’y préparer.",
     status: "Documentation en préparation",
     sections: [
       {
         id: "disponibilite",
         eyebrow: "État actuel",
-        title: "Pas encore de procédure d’installation publique.",
+        title: "Des procédures écrites, pas encore une version publiée.",
         paragraphs: [
-          "OCNP est en test interne et le dépôt public prépare l’ouverture du projet. Les composants, dépendances, licences et procédures doivent être vérifiés avant de proposer une installation à d’autres associations.",
-          "Cette page ne fournit donc volontairement ni archive à télécharger ni commande d’installation. Elle permet de comprendre le modèle visé et de préparer les compétences nécessaires.",
+          "OCNP est en test interne et n’est pas publié. Un guide permet de l’essayer sur son ordinateur ; un second décrit une installation pour un usage réel, avec HTTPS, sauvegardes chiffrées, restauration et mise à jour.",
+          "Cette seconde procédure n’a été essayée que sur un seul poste, pas sur un serveur en ligne. Avant d’y saisir les données de vos adhérents, faites-la vérifier par la personne qui héberge, sur le serveur visé.",
         ],
         callout: {
           title: "Ne pas utiliser la version interne ailleurs",
@@ -545,6 +545,14 @@ export const editorialPages = {
           {
             label: "Lire les guides d’utilisation",
             url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/docs/guides/README.md",
+          },
+          {
+            label: "Essayer OCNP sur son ordinateur",
+            url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/docs/guides/installation.md",
+          },
+          {
+            label: "Installer pour un usage réel (à éprouver)",
+            url: "https://github.com/La-Famille-Maghen/OCNP-Odoo-Community-for-Non-Profit/blob/main/docs/guides/installation-reelle.md",
           },
         ],
       },
