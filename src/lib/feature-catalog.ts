@@ -475,8 +475,9 @@ export const featureCatalog: CatalogItem[] = [
     domain: "Pilotage",
     origin: "Ajouts OCNP",
     description:
-      "Rôles « Secrétaire », « Bénévole » et « Trésorier » préparés à partir d’un module OCA, et trace des modifications. L’attribution des rôles est essayée sur une base vierge ; le journal d’audit ne l’est pas.",
-    modules: "base_user_role, base_user_role_association, auditlog",
+      "Rôles « Secrétaire », « Bénévole » et « Trésorier » préparés à partir d’un module OCA, et journal des connexions, des droits et des rôles, purgé après 180 jours. Essayés sur une base vierge.",
+    modules:
+      "base_user_role, base_user_role_association, auditlog, auditlog_security_rules, base_user_role_auditlog",
   },
   {
     title: "Identifiants SIREN et SIRET",
