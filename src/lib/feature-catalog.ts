@@ -477,7 +477,7 @@ export const featureCatalog: CatalogItem[] = [
     description:
       "Rôles « Secrétaire », « Bénévole » et « Trésorier » préparés à partir d’un module OCA, et journal des connexions, des droits et des rôles, purgé après 180 jours. Essayés sur une base vierge.",
     modules:
-      "base_user_role, base_user_role_association, auditlog, auditlog_security_rules, base_user_role_auditlog",
+      "base_user_role, base_user_role_association, auditlog, auditlog_security_rules, base_user_role_auditlog, auditlog_base_automation",
   },
   {
     title: "Identifiants SIREN et SIRET",
