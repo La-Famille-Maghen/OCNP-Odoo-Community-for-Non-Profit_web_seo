@@ -34,6 +34,9 @@ const pageLabels: Record<PagePath, string> = {
   "/confidentialite": "Confidentialité",
 };
 
+// L’identifiant que donnent à l’association son site et ses autres sites.
+const ORGANIZATION_ID = "https://maghen.org/#organization";
+
 const breadcrumb = (path: PagePath): PagePath[] =>
   path.startsWith("/fonctionnalites/") ? ["/", "/fonctionnalites", path] : ["/", path];
 
@@ -52,11 +55,11 @@ export function createPageHead(
           "@graph": [
             {
               "@type": "Organization",
-              "@id": `${SITE_URL}/#association`,
+              "@id": ORGANIZATION_ID,
               name: "La Famille Maghen",
-              url: "https://maghen.fr/",
+              url: "https://maghen.org/",
               identifier: ["W343027898", "883931222"],
-              logo: "https://maghen.fr/assets/img/logo.webp",
+              logo: "https://maghen.org/assets/img/logo.webp",
               sameAs: [
                 "https://www.data-asso.fr/annuaire/association/W343027898",
                 "https://annuaire-entreprises.data.gouv.fr/etablissement/88393122200011",
@@ -71,7 +74,7 @@ export function createPageHead(
               name: "OCNP — Odoo Community For Non Profit",
               alternateName: SECOND_NAME,
               inLanguage: "fr-FR",
-              publisher: { "@id": `${SITE_URL}/#association` },
+              publisher: { "@id": ORGANIZATION_ID },
             },
             {
               "@type": "SoftwareApplication",
@@ -81,7 +84,7 @@ export function createPageHead(
               softwareVersion: "19",
               description,
               codeRepository: GITHUB_URL,
-              author: { "@id": `${SITE_URL}/#association` },
+              author: { "@id": ORGANIZATION_ID },
             },
           ],
         }

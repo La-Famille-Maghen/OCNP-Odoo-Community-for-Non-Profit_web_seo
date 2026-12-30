@@ -33,8 +33,8 @@ export const editorialPages = {
           },
         ],
         links: [
-          { label: "Découvrir la mission de l’association", url: "https://maghen.fr/mission/" },
-          { label: "Lire les trois piliers", url: "https://maghen.fr/piliers/" },
+          { label: "Découvrir la mission de l’association", url: "https://maghen.org/mission/" },
+          { label: "Lire les trois piliers", url: "https://maghen.org/piliers/" },
         ],
       },
       {
@@ -125,7 +125,7 @@ export const editorialPages = {
           },
         ],
         links: [
-          { label: "Voir les projets de La Famille Maghen", url: "https://maghen.fr/projets/" },
+          { label: "Voir les projets de La Famille Maghen", url: "https://maghen.org/projets/" },
           { label: "Visiter e-PhotoID Express", url: "https://e-photo-id-express.maghen.org/" },
         ],
       },
@@ -810,7 +810,7 @@ export const editorialPages = {
         eyebrow: "Porteur du projet",
         title: "Vérifier l’association et découvrir son action.",
         links: [
-          { label: "Site public de La Famille Maghen", url: "https://maghen.fr/" },
+          { label: "Site public de La Famille Maghen", url: "https://maghen.org/" },
           {
             label: "Fiche RNA sur data-asso",
             url: "https://www.data-asso.fr/annuaire/association/W343027898",
@@ -820,8 +820,8 @@ export const editorialPages = {
             url: "https://annuaire-entreprises.data.gouv.fr/entreprise/la-famille-maghen-883931222",
           },
           {
-            label: "Page OCNP sur maghen.fr",
-            url: "https://maghen.fr/projets/ocnp-odoo-community-for-non-profit/",
+            label: "Page OCNP sur maghen.org",
+            url: "https://maghen.org/projets/ocnp-odoo-community-for-non-profit/",
           },
           {
             label: "Mentions légales de l’association",
@@ -1452,7 +1452,7 @@ export const editorialPages = {
         links: [
           {
             label: "Livret d’accueil unique de La Famille Maghen",
-            url: "https://maghen.fr/engagements/nous-rejoindre/livret-acceuil-unique-depliant-interactif/",
+            url: "https://maghen.org/engagements/nous-rejoindre/livret-acceuil-unique-depliant-interactif/",
           },
         ],
       },

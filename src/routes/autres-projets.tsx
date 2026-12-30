@@ -25,7 +25,7 @@ const projects = [
       "Prototyper avec sobriété et apprendre collectivement",
       "Documenter les résultats avant de préparer le déploiement",
     ],
-    url: "https://maghen.fr/projets/",
+    url: "https://maghen.org/projets/",
     label: "Découvrir les initiatives Maghen",
   },
   {
@@ -51,7 +51,7 @@ const projects = [
       "Donner des repères sur les responsabilités et les règles communes",
       "Relier chaque engagement au projet associatif",
     ],
-    url: "https://maghen.fr/engagements/nous-rejoindre/livret-acceuil-unique-depliant-interactif/",
+    url: "https://maghen.org/engagements/nous-rejoindre/livret-acceuil-unique-depliant-interactif/",
     label: "Ouvrir le livret interactif",
   },
 ];
@@ -119,11 +119,13 @@ function OtherProjectsPage() {
               title: "Lien Social",
               tag: "Lutte contre l’isolement",
               text: "Un projet de mise en relation et de veille de proximité, centré sur les personnes vulnérables et les bénévoles.",
+              url: "https://lien-social.maghen.org/",
             },
             {
               title: "Afrik Digital",
               tag: "Solidarité internationale",
               text: "Un programme visant à lever des verrous financiers, juridiques et techniques pour l’entrepreneuriat numérique en Afrique.",
+              url: "https://afrik-digital.maghen.org/",
             },
           ].map((item) => (
             <article
@@ -136,6 +138,15 @@ function OtherProjectsPage() {
               </p>
               <h3 className="mt-3 font-display text-2xl font-semibold">{item.title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"
+              >
+                Visiter le site {item.title}
+                <ArrowUpRight className="size-4" />
+              </a>
             </article>
           ))}
         </div>
@@ -145,7 +156,7 @@ function OtherProjectsPage() {
           <SectionHeading
             eyebrow="Ce qui nous relie"
             title="Observer, expérimenter, transmettre."
-            description="Les projets présentés sur maghen.fr partagent une attention à l’autonomie, à la protection des utilisateurs et à la transmission des compétences."
+            description="Les projets présentés sur maghen.org partagent une attention à l’autonomie, à la protection des utilisateurs et à la transmission des compétences."
           />
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {[
@@ -184,8 +195,8 @@ function OtherProjectsPage() {
           </div>
           <p className="mt-7 text-xs leading-6 text-muted-foreground">
             Sources :{" "}
-            <a href="https://maghen.fr/projets/" className="underline">
-              maghen.fr/projets
+            <a href="https://maghen.org/projets/" className="underline">
+              maghen.org/projets
             </a>
             ,{" "}
             <a href="https://e-photo-id-express.maghen.org/" className="underline">

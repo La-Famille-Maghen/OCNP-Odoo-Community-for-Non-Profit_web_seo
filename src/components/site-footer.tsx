@@ -45,6 +45,16 @@ const footerGroups = [
   },
 ] as const;
 
+// Maillage entre les sites de l’association, pour ce site seulement : la distribution d’OCNP
+// n’en cite aucun. Ordre commun à tous les sites.
+const familySites = [
+  { href: "https://maghen.org/", label: "La Famille Maghen" },
+  { href: "https://e-photo-id-express.maghen.org/", label: "e-PhotoID Express" },
+  { href: "https://lien-social.maghen.org/", label: "Lien Social" },
+  { href: "https://afrik-digital.maghen.org/", label: "Afrik Digital" },
+  { href: "https://accounts.maghen.org/", label: "Compte Maghen" },
+] as const;
+
 export function SiteFooter() {
   return (
     <footer className="site-footer mx-4 mt-8 mb-8 rounded-[2rem] border border-footer-line bg-footer text-footer-foreground sm:mx-8 sm:rounded-[2.5rem] lg:mx-12">
@@ -124,6 +134,20 @@ export function SiteFooter() {
             <Github className="size-4" /> Code du site <ArrowUpRight className="size-3" />
           </a>
         </div>
+        <nav aria-labelledby="footer-sites" className="mt-10 border-t border-footer-line pt-7">
+          <h2 id="footer-sites" className="footer-title">
+            Les sites de La Famille Maghen
+          </h2>
+          <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3.5">
+            {familySites.map((site) => (
+              <li key={site.href}>
+                <a href={site.href} className="footer-link">
+                  {site.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="mt-10 flex flex-col gap-4 border-t border-footer-line pt-7 text-xs leading-6 text-footer-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 La Famille Maghen — Association loi 1901</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">

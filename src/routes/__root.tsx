@@ -98,6 +98,7 @@ export const Route = createRootRoute({
         property: "og:description",
         content: "Le projet open source de gestion associative porté par La Famille Maghen.",
       },
+      { property: "og:site_name", content: "OCNP — Odoo Community For Non Profit" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "fr_FR" },
       { name: "twitter:card", content: "summary_large_image" },
